@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Improvement & Plant Breeding — Question Paper</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e1a12;
+  --surface: #132018;
+  --surface2: #1a2d20;
+  --border: rgba(120,200,140,0.15);
+  --border-strong: rgba(120,200,140,0.3);
+  --green-primary: #4caf6a;
+  --green-light: #7dd99a;
+  --green-muted: #2e6642;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #f0ead8;
+  --cream-dim: #c8bfa4;
+  --text: #e8ead4;
+  --text-dim: #a0a88c;
+  --red: #e05050;
+  --blue: #5ba8d4;
+  --set-a: #4caf6a;
+  --set-b: #5ba8d4;
+  --set-c: #e8c97a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.65;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(76,175,106,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 85% 75%, rgba(91,168,212,0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrapper { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--green-primary), var(--gold), var(--green-primary), transparent);
+}
+.dept-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green-primary);
+  margin-bottom: 0.6rem;
+}
+.exam-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+.exam-sub {
+  font-size: 0.92rem;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 1.2rem;
+}
+.exam-meta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.exam-meta strong { color: var(--gold-light); }
+
+/* ── TABS ── */
+.set-tabs {
+  display: flex;
+  border-left: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+  background: var(--surface2);
+}
+.set-tab {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.set-tab:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.set-tab.active-a { border-bottom-color: var(--set-a); color: var(--set-a); background: rgba(76,175,106,0.06); }
+.set-tab.active-b { border-bottom-color: var(--set-b); color: var(--set-b); background: rgba(91,168,212,0.06); }
+.set-tab.active-c { border-bottom-color: var(--set-c); color: var(--set-c); background: rgba(232,201,122,0.06); }
+.set-tab .tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  opacity: 0.7;
+  margin-left: 0.3rem;
+}
+
+/* ── PAPER ── */
+.paper {
+  display: none;
+  border: 1px solid var(--border-strong);
+  border-top: none;
+  background: var(--surface);
+  padding: 2rem;
+}
+.paper.active { display: block; }
+
+.set-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.set-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.set-label.la { color: var(--set-a); }
+.set-label.lb { color: var(--set-b); }
+.set-label.lc { color: var(--set-c); }
+.set-desc { font-size: 0.82rem; color: var(--text-dim); font-style: italic; }
+
+/* ── INSTRUCTIONS ── */
+.instructions {
+  background: rgba(201,168,76,0.07);
+  border-left: 3px solid var(--gold);
+  padding: 0.7rem 1rem;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+.instructions ul { padding-left: 1.2rem; }
+.instructions li { margin-bottom: 0.2rem; }
+
+/* ── SECTION HEADING ── */
+.sec-head {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.6rem 1rem;
+  margin: 0 -2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sec-head.green { background: rgba(76,175,106,0.1); color: var(--green-light); border-left: 4px solid var(--green-primary); }
+.sec-head.blue { background: rgba(91,168,212,0.1); color: #7ec8e8; border-left: 4px solid var(--set-b); }
+.sec-head.gold { background: rgba(232,201,122,0.1); color: var(--gold-light); border-left: 4px solid var(--gold); }
+.sec-head .marks { font-size: 0.75rem; font-weight: 400; font-style: italic; opacity: 0.75; font-family: 'Crimson Pro', serif; }
+
+/* ── MCQ ITEM ── */
+.mcq-list { list-style: none; counter-reset: mcq; }
+.mcq-item {
+  counter-increment: mcq;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.mcq-q-block { padding: 0.9rem 1rem 0.6rem; }
+.mcq-q {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+.mcq-q::before {
+  content: counter(mcq) ". ";
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.q-num-a .mcq-q::before { color: var(--set-a); }
+.q-num-b .mcq-q::before { color: var(--set-b); }
+.q-num-c .mcq-q::before { color: var(--set-c); }
+
+.mcq-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.86rem;
+  color: var(--text-dim);
+  padding-left: 1.6rem;
+}
+@media (max-width: 540px) { .mcq-options { grid-template-columns: 1fr; } }
+
+/* ── ANS TOGGLE BTN ── */
+.ans-btn {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  text-align: left;
+  background: rgba(255,255,255,0.03);
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.8rem;
+  font-style: italic;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.18s;
+}
+.ans-btn:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+.ans-btn.open-a { background: rgba(76,175,106,0.08); color: var(--green-light); }
+.ans-btn.open-b { background: rgba(91,168,212,0.08); color: #7ec8e8; }
+.ans-btn.open-c { background: rgba(232,201,122,0.08); color: var(--gold-light); }
+.ans-btn .arrow { font-size: 0.7rem; transition: transform 0.2s; }
+.ans-btn.open-a .arrow, .ans-btn.open-b .arrow, .ans-btn.open-c .arrow { transform: rotate(180deg); }
+
+/* ── ANS BODY ── */
+.ans-body {
+  display: none;
+  padding: 0.8rem 1rem;
+  background: rgba(0,0,0,0.25);
+  border-top: 1px solid var(--border);
+  font-size: 0.87rem;
+  line-height: 1.7;
+  animation: slideDown 0.18s ease;
+}
+.ans-body.show { display: block; }
+@keyframes slideDown { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+.ans-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.ans-label.la { color: var(--set-a); }
+.ans-label.lb { color: var(--set-b); }
+.ans-label.lc { color: var(--set-c); }
+
+.mcq-ans-text { color: var(--cream); }
+.mcq-ans-text strong { color: var(--green-light); }
+.mcq-ans-text.lb strong { color: #7ec8e8; }
+.mcq-ans-text.lc strong { color: var(--gold-light); }
+
+/* ── LONG QUESTION ── */
+.long-list { list-style: none; counter-reset: lq; }
+.long-item {
+  counter-increment: lq;
+  margin-bottom: 1.8rem;
+  border: 1px solid var(--border);
+}
+.long-q-head {
+  padding: 1rem;
+  background: rgba(255,255,255,0.025);
+  border-bottom: 1px solid var(--border);
+}
+.long-q-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.55;
+  margin-bottom: 0.3rem;
+}
+.long-q-text::before {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1rem;
+  content: "Q" counter(lq) ". ";
+}
+.qa .long-q-text::before { color: var(--set-a); }
+.qb .long-q-text::before { color: var(--set-b); }
+.qc .long-q-text::before { color: var(--set-c); }
+.long-meta { font-size: 0.74rem; color: var(--text-dim); font-style: italic; }
+
+.long-ans-btn {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: 'Crimson Pro', serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.18s;
+}
+.long-ans-btn:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.long-ans-btn .arrow { font-size: 0.7rem; transition: transform 0.2s; }
+.long-ans-btn.open { background: rgba(0,0,0,0.2); }
+.long-ans-btn.open .arrow { transform: rotate(180deg); }
+.long-ans-btn.oa.open { color: var(--green-light); }
+.long-ans-btn.ob.open { color: #7ec8e8; }
+.long-ans-btn.oc.open { color: var(--gold-light); }
+
+.long-ans-body {
+  display: none;
+  padding: 1.2rem;
+  background: rgba(0,0,0,0.3);
+  font-size: 0.88rem;
+  line-height: 1.78;
+  animation: slideDown 0.2s ease;
+  border-top: 1px solid var(--border);
+}
+.long-ans-body.show { display: block; }
+
+.ans-h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold-light);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding-bottom: 0.2rem;
+  margin: 0.9rem 0 0.45rem;
+}
+.ans-h4:first-child { margin-top: 0; }
+.long-ans-body p { margin-bottom: 0.55rem; color: var(--text); }
+.long-ans-body ul, .long-ans-body ol { padding-left: 1.6rem; margin-bottom: 0.55rem; }
+.long-ans-body li { margin-bottom: 0.28rem; color: var(--text); }
+.long-ans-body strong { color: var(--cream); }
+.long-ans-body em { color: var(--text-dim); }
+.ans-tag {
+  display: inline-block;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  font-family: 'Crimson Pro', serif;
+  font-style: normal;
+}
+.ans-tag.ta { background: rgba(76,175,106,0.15); color: var(--green-light); border: 1px solid rgba(76,175,106,0.3); }
+.ans-tag.tb { background: rgba(91,168,212,0.15); color: #7ec8e8; border: 1px solid rgba(91,168,212,0.3); }
+.ans-tag.tc { background: rgba(232,201,122,0.15); color: var(--gold-light); border: 1px solid rgba(232,201,122,0.3); }
+
+/* ── PAPER FOOTER ── */
+.paper-foot {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.77rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="dept-tag">Department of Plant Breeding &amp; Genetics</div>
+  <div class="exam-title">Crop Improvement &amp; Plant Breeding</div>
+  <div class="exam-sub">End Semester Examination — Question Paper</div>
+  <div class="exam-meta">
+    <span><strong>Time:</strong> 3 Hours</span>
+    <span><strong>Max. Marks:</strong> 80</span>
+    <span><strong>MCQ:</strong> 30 × 1 = 30</span>
+    <span><strong>Long Answers:</strong> 5 × 10 = 50</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="set-tabs">
+  <button class="set-tab active-a" id="tab-A" onclick="showSet('A')">Set A</button>
+  <button class="set-tab" id="tab-B" onclick="showSet('B')">Set B</button>
+  <button class="set-tab" id="tab-C" onclick="showSet('C')">Set C <span class="tag">(Easy)</span></button>
+</div>
+
+<!-- ========== SET A ========== -->
+<div class="paper active" id="paper-A">
+  <div class="set-header">
+    <span class="set-label la">A</span>
+    <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream)">Set A — Standard</div>
+    <div class="set-desc">Click "Show Answer" below each question to reveal the answer.</div></div>
+  </div>
+  <div class="instructions"><ul>
+    <li>Section I: 30 MCQs × 1 mark each. Choose the best option.</li>
+    <li>Section II: Long answer questions × 10 marks each. Attempt any 5.</li>
+    <li>Click the answer button beneath each question to reveal the answer.</li>
+  </ul></div>
+
+  <!-- SEC I MCQ A -->
+  <div class="sec-head green">Section I — Multiple Choice Questions <span class="marks">30 × 1 = 30 Marks</span></div>
+  <ol class="mcq-list">
+
+    <!-- Q1 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Who proposed the concept of "Centres of Origin" of cultivated plants?</div>
+        <div class="mcq-options"><span>(a) Charles Darwin</span><span>(b) N.I. Vavilov</span><span>(c) Gregor Mendel</span><span>(d) Hugo de Vries</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) N.I. Vavilov</strong> — Nikolai Ivanovich Vavilov (1887–1943) identified 8 primary centres of origin based on diversity of cultivated plants and their wild relatives. The centre with the greatest genetic diversity is considered the origin centre.</div>
+      </div>
+    </li>
+
+    <!-- Q2 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The centre of origin of wheat is:</div>
+        <div class="mcq-options"><span>(a) South American Centre</span><span>(b) Chinese Centre</span><span>(c) South-West Asian Centre (Near East)</span><span>(d) Mediterranean Centre</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(c) South-West Asian Centre (Near East)</strong> — The "Fertile Crescent" region (Turkey, Iraq, Iran, Syria) is the primary centre of origin for wheat (<em>Triticum</em> spp.), barley, and many other rabi cereals.</div>
+      </div>
+    </li>
+
+    <!-- Q3 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The wild relative of cultivated barley (<em>Hordeum vulgare</em>) is:</div>
+        <div class="mcq-options"><span>(a) <em>Hordeum bulbosum</em></span><span>(b) <em>Hordeum spontaneum</em></span><span>(c) <em>Aegilops tauschii</em></span><span>(d) <em>Triticum monococcum</em></span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) <em>Hordeum spontaneum</em></strong> — It is the wild progenitor of cultivated barley. <em>H. bulbosum</em> is used in wide hybridization (bulbosum technique for haploid production). <em>Aegilops tauschii</em> is the D-genome donor of bread wheat.</div>
+      </div>
+    </li>
+
+    <!-- Q4 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Ex-situ conservation of plant genetic resources includes:</div>
+        <div class="mcq-options"><span>(a) Biosphere reserves</span><span>(b) Sacred groves</span><span>(c) Gene banks (seed banks)</span><span>(d) National parks</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(c) Gene banks (seed banks)</strong> — Ex-situ conservation stores genetic material outside its natural habitat. Methods include seed banks, field gene banks, in-vitro repositories, cryopreservation, and DNA banks. NBPGR (New Delhi) maintains India's national gene bank.</div>
+      </div>
+    </li>
+
+    <!-- Q5 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Qualitative characters in plant genetics are controlled by:</div>
+        <div class="mcq-options"><span>(a) Many genes with small individual effects</span><span>(b) One or few genes with large discrete effects</span><span>(c) Only environmental factors</span><span>(d) Cytoplasmic genes only</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) One or few genes with large discrete effects</strong> — Qualitative traits show discontinuous variation (present/absent, smooth/wrinkled). They are Mendelian in inheritance. Examples: seed color, disease resistance (gene-for-gene). Contrasted with quantitative traits (yield, height) governed by polygenes.</div>
+      </div>
+    </li>
+
+    <!-- Q6 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Pure line selection is most applicable to:</div>
+        <div class="mcq-options"><span>(a) Cross-pollinated crops</span><span>(b) Self-pollinated crops</span><span>(c) Vegetatively propagated crops</span><span>(d) Dioecious plants</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Self-pollinated crops</strong> — A pure line is a progeny of a single homozygous individual. It is homogeneous and homozygous. This method is used in wheat, barley, rice, pea, lentil. No further improvement is possible within a pure line by selection since there is no genetic variation.</div>
+      </div>
+    </li>
+
+    <!-- Q7 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The breeding method used to improve one or a few characters without disturbing the rest of the genotype is called:</div>
+        <div class="mcq-options"><span>(a) Backcross breeding</span><span>(b) Pedigree method</span><span>(c) Bulk method</span><span>(d) Recurrent selection</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(a) Backcross breeding</strong> — Used for introgression of a specific gene (e.g., disease resistance) from a donor parent into an agronomically superior recurrent parent. After 5–6 backcrosses, ~98.4% of recurrent parent genome is recovered.</div>
+      </div>
+    </li>
+
+    <!-- Q8 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Cytoplasmic male sterility (CMS) is used in hybrid seed production of which crop?</div>
+        <div class="mcq-options"><span>(a) Wheat</span><span>(b) Sunflower</span><span>(c) Lentil</span><span>(d) Soybean</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Sunflower</strong> — CMS is widely used in sunflower (<em>Helianthus annuus</em>), sorghum, pearl millet, and rice for hybrid seed production. CMS line (A-line) × Restorer line (R-line) produces F₁ hybrid with restored fertility.</div>
+      </div>
+    </li>
+
+    <!-- Q9 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">GE interaction in plant breeding refers to:</div>
+        <div class="mcq-options"><span>(a) Genetic × Environment interaction affecting phenotype</span><span>(b) Gene expression only</span><span>(c) Genomic editing</span><span>(d) Grafting experiments</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(a) Genotype × Environment interaction</strong> — G×E interaction occurs when the relative performance of genotypes changes across environments. It makes selection difficult. Stability analysis (Eberhart &amp; Russell model, AMMI) is used to identify stable and high-yielding genotypes across environments.</div>
+      </div>
+    </li>
+
+    <!-- Q10 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The phenomenon of heterosis was first explained scientifically by:</div>
+        <div class="mcq-options"><span>(a) Mendel</span><span>(b) Shull (1908) in maize</span><span>(c) Darwin</span><span>(d) East and Hayes</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Shull (1908) in maize</strong> — G.H. Shull coined the term "heterosis" (hybrid vigor) after observing F₁ superiority over parents in maize. D.F. Jones later developed double-cross hybrids to make commercial hybrid maize production feasible.</div>
+      </div>
+    </li>
+
+    <!-- Q11 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Marker-Assisted Selection (MAS) uses:</div>
+        <div class="mcq-options"><span>(a) Morphological markers only</span><span>(b) DNA molecular markers linked to genes of interest</span><span>(c) Protein markers only</span><span>(d) Isozyme markers only</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) DNA molecular markers linked to genes of interest</strong> — MAS uses markers (SSR, SNP, RFLP, RAPD) tightly linked to target genes to select superior genotypes without direct phenotyping. It speeds up breeding, especially for traits with low heritability or difficult phenotyping (e.g., drought tolerance, disease resistance).</div>
+      </div>
+    </li>
+
+    <!-- Q12 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Drought tolerance in crops is primarily a ______ stress:</div>
+        <div class="mcq-options"><span>(a) Biotic</span><span>(b) Abiotic</span><span>(c) Chemical</span><span>(d) Biological</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Abiotic</strong> — Abiotic stresses include drought, heat, cold, salinity, waterlogging, and heavy metals. Biotic stresses include diseases, insects, nematodes, and weeds. Breeding for drought tolerance involves selection for deep rooting, osmotic adjustment, and harvest index under stress.</div>
+      </div>
+    </li>
+
+    <!-- Q13 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The nutritional quality trait improved in "Golden Rice" is:</div>
+        <div class="mcq-options"><span>(a) Protein content</span><span>(b) Pro-vitamin A (β-carotene)</span><span>(c) Zinc content</span><span>(d) Omega-3 fatty acids</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Pro-vitamin A (β-carotene)</strong> — Golden Rice was developed by Ingo Potrykus and Peter Beyer using transgenic approach (inserting <em>psy</em> and <em>crtI</em> genes). It produces β-carotene in the endosperm, addressing Vitamin A deficiency prevalent in developing countries.</div>
+      </div>
+    </li>
+
+    <!-- Q14 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">In wheat seed production, the minimum isolation distance for certified seed between two varieties is:</div>
+        <div class="mcq-options"><span>(a) 1 m</span><span>(b) 3 m</span><span>(c) 10 m</span><span>(d) 100 m</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) 3 m</strong> — For wheat (self-pollinated), the isolation distance for certified seed is 3 m and for foundation seed is 3 m as well. For cross-pollinated crops like sunflower, isolation distances are much larger (300–1000 m) to prevent outcrossing.</div>
+      </div>
+    </li>
+
+    <!-- Q15 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Breeder seed is produced under the supervision of:</div>
+        <div class="mcq-options"><span>(a) Seed certification agency</span><span>(b) The plant breeder/originating institute (ICAR/SAU)</span><span>(c) State government</span><span>(d) Farmers' cooperative</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) The plant breeder/originating institute (ICAR/SAU)</strong> — Seed classes in India: Breeder → Foundation → Certified → Truthfully Labelled. Breeder seed (golden yellow bag) is the source for all subsequent seed classes and must conform to highest genetic purity standards.</div>
+      </div>
+    </li>
+
+    <!-- Q16 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">In chickpea, the recommended isolation distance for certified seed production is:</div>
+        <div class="mcq-options"><span>(a) 5 m</span><span>(b) 3 m</span><span>(c) 50 m</span><span>(d) 10 m</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) 3 m</strong> — Chickpea is predominantly self-pollinated. Like wheat and barley, minimum isolation distance for certified seed is 3 m. For foundation seed it is also 3 m. Roguing is done at seedling, flowering, and maturity stages.</div>
+      </div>
+    </li>
+
+    <!-- Q17 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Mustard (<em>Brassica juncea</em>) belongs to the family:</div>
+        <div class="mcq-options"><span>(a) Leguminosae</span><span>(b) Gramineae</span><span>(c) Brassicaceae (Cruciferae)</span><span>(d) Asteraceae</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(c) Brassicaceae (Cruciferae)</strong> — Mustard is a cross-pollinated oilseed crop with 2n = 36 (amphidiploid: AABB genome). It is the most important oilseed of Rabi season in India. The U's Triangle (Nagaharu, 1935) explains the genomic relationships in <em>Brassica</em> species.</div>
+      </div>
+    </li>
+
+    <!-- Q18 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Ideotype concept in plant breeding means:</div>
+        <div class="mcq-options"><span>(a) Selecting the tallest plant</span><span>(b) Designing an ideal plant type with specific traits for maximum yield</span><span>(c) Selecting wild types</span><span>(d) Crossing two unrelated species</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Designing an ideal plant type with specific traits for maximum yield</strong> — Donald (1968) proposed the ideotype concept. Example: wheat ideotype includes short straw (semi-dwarf), erect flag leaf, large spikes, high harvest index, early maturity. Helps set breeding objectives systematically.</div>
+      </div>
+    </li>
+
+    <!-- Q19 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Participatory Plant Breeding (PPB) involves:</div>
+        <div class="mcq-options"><span>(a) Breeding done only in laboratories</span><span>(b) Collaboration between scientists and farmers in selection and variety development</span><span>(c) Privatization of seed companies</span><span>(d) Computer-based breeding simulation</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Collaboration between scientists and farmers</strong> — PPB engages farmers, especially in marginal environments, in setting breeding objectives and evaluating/selecting varieties. It ensures local adaptation, farmer acceptance, and preserves local varieties. First widely implemented in rice and maize in South/Southeast Asia.</div>
+      </div>
+    </li>
+
+    <!-- Q20 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">In sugarcane seed production, vegetative propagation is done through:</div>
+        <div class="mcq-options"><span>(a) True seeds</span><span>(b) Setts (stem cuttings with nodes)</span><span>(c) Root suckers</span><span>(d) Bulbs</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Setts (stem cuttings with nodes)</strong> — Sugarcane (<em>Saccharum officinarum</em>) is vegetatively propagated using 2–3 budded setts. Certified seed sett production involves disease-free planting material, rogueing off-types, and heat treatment (hot water treatment at 50°C/20 min for ratoon stunting disease control).</div>
+      </div>
+    </li>
+
+    <!-- Q21 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Cumin (<em>Cuminum cyminum</em>) belongs to the family:</div>
+        <div class="mcq-options"><span>(a) Solanaceae</span><span>(b) Apiaceae (Umbelliferae)</span><span>(c) Asteraceae</span><span>(d) Lamiaceae</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Apiaceae (Umbelliferae)</strong> — Cumin, coriander (<em>Coriandrum sativum</em>), fennel (<em>Foeniculum vulgare</em>), and fenugreek (<em>Trigonella foenum-graecum</em>, Fabaceae) are important seed spices. Cumin and coriander are cross-pollinated; fenugreek is self-pollinated.</div>
+      </div>
+    </li>
+
+    <!-- Q22 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The concept of General Combining Ability (GCA) is associated with:</div>
+        <div class="mcq-options"><span>(a) Additive gene effects</span><span>(b) Dominance gene effects</span><span>(c) Epistasis</span><span>(d) Maternal effects</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(a) Additive gene effects</strong> — GCA = average performance of a line in hybrid combinations; associated with additive variance (fixable, heritable). SCA (Specific Combining Ability) = deviation from GCA expectations; associated with dominance/epistatic effects (non-fixable). High GCA lines are preferred as parents in hybrid programs.</div>
+      </div>
+    </li>
+
+    <!-- Q23 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The seed treatment to break seed dormancy in Isabgol (<em>Plantago ovata</em>) before sowing is:</div>
+        <div class="mcq-options"><span>(a) Hot water treatment</span><span>(b) Pre-soaking in water for 8–12 hours</span><span>(c) Scarification with acid</span><span>(d) Chilling stratification</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Pre-soaking in water for 8–12 hours</strong> — Isabgol (Psyllium) seeds are small and mucilaginous. Pre-soaking improves germination uniformity. Isabgol is self-pollinated; seed production requires isolation of 50 m (certified) and 100 m (foundation) from other varieties.</div>
+      </div>
+    </li>
+
+    <!-- Q24 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Climate resilient crop varieties are those that:</div>
+        <div class="mcq-options"><span>(a) Only grow in tropical climates</span><span>(b) Can maintain acceptable yield under changing/adverse climate scenarios</span><span>(c) Require more water and fertilizer</span><span>(d) Are only for export</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Can maintain acceptable yield under changing/adverse climate scenarios</strong> — Climate resilience involves tolerance to terminal heat, drought, and flood. CIMMYT's climate-smart breeding and CGIAR's Flagship Programs focus on developing such varieties using genomics, speed breeding, and participatory approaches.</div>
+      </div>
+    </li>
+
+    <!-- Q25 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Potato (<em>Solanum tuberosum</em>) is commercially propagated through:</div>
+        <div class="mcq-options"><span>(a) True seeds (TPS)</span><span>(b) Tubers</span><span>(c) Stem cuttings</span><span>(d) Grafting</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Tubers</strong> — Potato seed (tuber) production requires certified disease-free seed tubers. Seed potato production is done in hills to avoid aphid-borne viruses. Roguing for viruses and off-types is critical. True Potato Seed (TPS) technology is also used in some programs.</div>
+      </div>
+    </li>
+
+    <!-- Q26 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Lucerne (<em>Medicago sativa</em>) is a:</div>
+        <div class="mcq-options"><span>(a) Annual fodder crop, self-pollinated</span><span>(b) Perennial fodder legume, cross-pollinated</span><span>(c) Cereal crop</span><span>(d) Oilseed crop</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Perennial fodder legume, cross-pollinated</strong> — Lucerne (alfalfa) is insect-pollinated (tripping mechanism). Its seed production requires bee pollinators. Isolation distance: 300 m (certified) and 400 m (foundation). Produces multiple cuttings per year; important protein-rich fodder crop.</div>
+      </div>
+    </li>
+
+    <!-- Q27 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The male sterility system in rapeseed/mustard hybrid seed production is based on:</div>
+        <div class="mcq-options"><span>(a) Temperature-sensitive male sterility</span><span>(b) Ogu CMS (cytoplasmic male sterility from <em>Raphanus</em>)</span><span>(c) Chemical hybridizing agents only</span><span>(d) Self-incompatibility only</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Ogu CMS</strong> — The Ogura system (from <em>Raphanus sativus</em>) transferred to <em>Brassica</em> via protoplast fusion (somatic hybridization) is widely used. Self-incompatibility (SI) systems are also utilized. Chemical hybridizing agents (CHAs) like Clofencet are alternatives.</div>
+      </div>
+    </li>
+
+    <!-- Q28 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The genome of bread wheat (<em>Triticum aestivum</em>) is:</div>
+        <div class="mcq-options"><span>(a) AA (diploid)</span><span>(b) AABB (tetraploid)</span><span>(c) AABBDD (hexaploid)</span><span>(d) BBDD (tetraploid)</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(c) AABBDD (hexaploid, 2n=6x=42)</strong> — Bread wheat evolved: Einkorn (<em>T. monococcum</em>, AA, 2n=14) × wild grass (<em>Aegilops speltoides</em>, BB) → Emmer wheat (<em>T. turgidum</em>, AABB, 2n=28) × <em>Aegilops tauschii</em> (DD) → Bread wheat (AABBDD, 2n=42).</div>
+      </div>
+    </li>
+
+    <!-- Q29 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Recurrent selection is most commonly used in:</div>
+        <div class="mcq-options"><span>(a) Self-pollinated crops like wheat</span><span>(b) Cross-pollinated crops like maize</span><span>(c) Vegetatively propagated crops</span><span>(d) Apomicts</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(b) Cross-pollinated crops like maize</strong> — Recurrent selection progressively increases the frequency of favorable alleles through cycles of selection and intermating. Types: Simple, Half-sib, Full-sib, and Reciprocal Recurrent Selection (RRS). RRS improves both GCA and SCA simultaneously.</div>
+      </div>
+    </li>
+
+    <!-- Q30 -->
+    <li class="mcq-item q-num-a">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The isolation distance for certified seed production of sunflower is approximately:</div>
+        <div class="mcq-options"><span>(a) 3 m</span><span>(b) 50 m</span><span>(c) 300 m</span><span>(d) 1000 m</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'a')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label la">Answer</div>
+        <div class="mcq-ans-text"><strong>(c) 300 m</strong> — Sunflower is highly cross-pollinated (insect-pollinated). Isolation distance: Foundation seed = 400 m, Certified seed = 300 m. This prevents contamination from neighboring sunflower crops. Bees are required for pollination in hybrid seed production plots.</div>
+      </div>
+    </li>
+
+  </ol><!-- end MCQ A -->
+
+  <!-- SEC II LONG A -->
+  <div class="sec-head green">Section II — Long Answer Questions <span class="marks">5 × 10 = 50 Marks</span></div>
+  <ol class="long-list">
+
+    <li class="long-item qa">
+      <div class="long-q-head">
+        <div class="long-q-text">Describe Vavilov's Centres of Origin. Explain the significance of wild relatives in crop improvement with examples from rabi cereals and pulses.</div>
+        <div class="long-meta">Unit I | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oa" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag ta">Model Answer — Set A</div>
+        <div class="ans-h4">Vavilov's Centres of Origin</div>
+        <p>N.I. Vavilov (1926–1935) postulated that cultivated plants originated from regions with the greatest diversity of related forms. He identified <strong>8 primary centres</strong> of origin:</p>
+        <ol>
+          <li><strong>Chinese Centre:</strong> Soybean, millet, buckwheat, many vegetables.</li>
+          <li><strong>Hindustani (Indian) Centre:</strong> Rice, chickpea, eggplant, cucumber, sugarcane.</li>
+          <li><strong>Central Asian Centre:</strong> Bread wheat, pea, lentil, cotton, spinach.</li>
+          <li><strong>Near Eastern (South-West Asian) Centre:</strong> Emmer wheat, einkorn, barley, rye, alfalfa, pomegranate.</li>
+          <li><strong>Mediterranean Centre:</strong> Durum wheat, oats, beet, olive, carrot, asparagus.</li>
+          <li><strong>Abyssinian (Ethiopian) Centre:</strong> Sorghum, coffee, teff, barley.</li>
+          <li><strong>South Mexican and Central American Centre:</strong> Maize, bean, cotton (<em>G. hirsutum</em>), sweet potato.</li>
+          <li><strong>South American Centre:</strong> Potato, tomato, peanut, tobacco, rubber.</li>
+        </ol>
+        <p>Secondary centres of diversity were also identified where further diversification occurred after primary domestication.</p>
+        <div class="ans-h4">Significance of Wild Relatives in Crop Improvement</div>
+        <p>Wild relatives are invaluable repositories of genetic diversity — they harbor genes for biotic/abiotic stress resistance, quality traits, and wide adaptability not found in cultivated germplasm. They belong to gene pools 2 and 3 (Harlan &amp; de Wet, 1971).</p>
+        <p><strong>Examples from Rabi Cereals:</strong></p>
+        <ul>
+          <li><strong>Wheat:</strong> <em>Aegilops tauschii</em> (D-genome donor) contributed genes for leaf rust resistance. <em>Aegilops ventricosa</em> provided <em>Pch1</em> gene for eyespot resistance. Wild emmer (<em>T. dicoccoides</em>) has genes for high grain protein and Zn/Fe content (used in biofortification).</li>
+          <li><strong>Barley:</strong> <em>Hordeum spontaneum</em> and <em>H. bulbosum</em> provide genes for disease resistance and abiotic stress tolerance. Bulbosum method also used for haploid production.</li>
+        </ul>
+        <p><strong>Examples from Pulses:</strong></p>
+        <ul>
+          <li><strong>Chickpea:</strong> <em>Cicer reticulatum</em> (GP-1) and <em>C. echinospermum</em> (GP-2) provide genes for Ascochyta blight resistance and drought tolerance. <em>C. bijugum</em> and wild perennial species are in tertiary gene pool.</li>
+          <li><strong>Lentil:</strong> <em>Lens culinaris</em> ssp. <em>orientalis</em> (wild progenitor) and <em>L. odemensis</em> carry genes for rust and Ascochyta resistance.</li>
+        </ul>
+        <div class="ans-h4">Challenges of Using Wild Relatives</div>
+        <p>Linkage drag (undesirable traits linked to target gene), reproductive barriers, and ploidy differences make utilization difficult. Wide hybridization, embryo rescue, and chromosome doubling help overcome these barriers. Conservation in gene banks (e.g., ICRISAT, NBPGR) ensures availability for future breeding.</p>
+      </div>
+    </li>
+
+    <li class="long-item qa">
+      <div class="long-q-head">
+        <div class="long-q-text">Explain plant genetic resources — their importance, utilization, and methods of conservation. What is the role of NBPGR in India?</div>
+        <div class="long-meta">Unit II | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oa" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag ta">Model Answer — Set A</div>
+        <div class="ans-h4">Plant Genetic Resources (PGR)</div>
+        <p>PGR are all genetic materials — in the form of seeds, plants, tissues — that have potential value for present or future use. They include landraces, wild relatives, obsolete cultivars, modern varieties, breeding lines, and mutants. They represent the raw material for plant breeding and food security.</p>
+        <div class="ans-h4">Importance of PGR</div>
+        <ul>
+          <li>Source of genes for disease resistance, stress tolerance, yield improvement, and quality traits.</li>
+          <li>Foundation of food security — all major crop improvements trace back to diversity in PGR.</li>
+          <li>Have economic, social, cultural, and ecological value (agrobiodiversity).</li>
+          <li>Important for biofortification (improving nutritional quality).</li>
+        </ul>
+        <div class="ans-h4">Utilization of PGR</div>
+        <p>PGR are used in: (i) direct cultivation of landraces/traditional varieties; (ii) as parents in crosses for trait introgression; (iii) as sources for gene identification and cloning; (iv) in pre-breeding (converting unadapted germplasm into usable form).</p>
+        <div class="ans-h4">Conservation Methods</div>
+        <p><strong>A. In-situ Conservation</strong> — Conservation in natural habitat:</p>
+        <ul>
+          <li>Biosphere reserves, national parks, wildlife sanctuaries (for wild relatives).</li>
+          <li>On-farm conservation of landraces by farmers (maintains evolutionary adaptation).</li>
+          <li>Sacred groves and community seed banks.</li>
+        </ul>
+        <p><strong>B. Ex-situ Conservation</strong> — Conservation outside natural habitat:</p>
+        <ul>
+          <li><strong>Seed banks:</strong> Dry (-20°C), low moisture (3–7% MC) storage of orthodox seeds. Long-term storage (100+ years). NBPGR's National Gene Bank (New Delhi) stores 400,000+ accessions.</li>
+          <li><strong>Svalbard Global Seed Vault (Norway):</strong> International backup repository (−18°C, 1.3 million accessions).</li>
+          <li><strong>Field gene banks:</strong> For recalcitrant seed species (cocoa, jackfruit) or vegetatively propagated crops (banana, cassava).</li>
+          <li><strong>In-vitro repositories:</strong> Tissue culture under slow-growth conditions or cryopreservation (−196°C, liquid N₂).</li>
+          <li><strong>DNA/Pollen banks:</strong> For emergency backup.</li>
+        </ul>
+        <div class="ans-h4">Role of NBPGR (National Bureau of Plant Genetic Resources), New Delhi</div>
+        <ul>
+          <li>Collection, characterization, evaluation, documentation, and conservation of PGR.</li>
+          <li>Operates National Gene Bank with long-term storage of 400,000+ seed accessions.</li>
+          <li>Manages 10 regional stations across India.</li>
+          <li>Facilitates germplasm exchange nationally and internationally (under International Treaty on PGRFA — ITPGRFA).</li>
+          <li>Maintains active base collections for distribution to breeders.</li>
+          <li>Works on documentation via GRIN and EURISCO-linked databases.</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="long-item qa">
+      <div class="long-q-head">
+        <div class="long-q-text">Describe the pedigree method of breeding in self-pollinated crops. What are its advantages and limitations compared to the bulk method?</div>
+        <div class="long-meta">Unit III | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oa" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag ta">Model Answer — Set A</div>
+        <div class="ans-h4">Pedigree Method</div>
+        <p>The pedigree method involves making crosses between selected parents, followed by individual plant selection and progeny testing in each generation, keeping records of parentage (pedigree) throughout. Developed by Nilsson-Ehle and extensively used in wheat, barley, and pulse improvement.</p>
+        <div class="ans-h4">Procedure</div>
+        <ol>
+          <li><strong>P generation:</strong> Select and cross two parents with complementary traits.</li>
+          <li><strong>F₁:</strong> Grow all seeds; confirm hybrid nature.</li>
+          <li><strong>F₂:</strong> Grow large population (~3000–5000 plants); individual plant selection for easily visible qualitative traits. Each selected plant assigned a pedigree number.</li>
+          <li><strong>F₃–F₄:</strong> Grow progeny rows from each F₂ selection; select best rows and best plants within rows. Discard inferior progenies. Records maintained for parentage.</li>
+          <li><strong>F₅–F₆:</strong> Selected lines are sufficiently homozygous; preliminary yield trials begin.</li>
+          <li><strong>F₇ onwards:</strong> Advanced yield trials, multi-location testing, variety release.</li>
+        </ol>
+        <div class="ans-h4">Advantages of Pedigree Method</div>
+        <ul>
+          <li>Pedigree records allow tracing of good and bad parent combinations.</li>
+          <li>Effective for qualitative traits with high heritability.</li>
+          <li>Selection starts early (F₂), potentially faster initial progress.</li>
+          <li>Eliminates clearly inferior lines early, saving space and resources.</li>
+        </ul>
+        <div class="ans-h4">Limitations of Pedigree Method</div>
+        <ul>
+          <li>Labor-intensive record-keeping; requires skilled personnel.</li>
+          <li>Difficult to apply for quantitative characters (low heritability in early generations).</li>
+          <li>Early selection may discard potential lines prematurely.</li>
+          <li>Narrow genetic base if few F₂ plants selected.</li>
+        </ul>
+        <div class="ans-h4">Comparison with Bulk Method</div>
+        <ul>
+          <li>Bulk method: F₂–F₅/F₆ populations grown in bulk without individual selection; natural selection acts; individual plant selection made only in F₅–F₆. Less labor-intensive, allows natural selection for adaptability, but no pedigree records, selection starts late.</li>
+          <li>Pedigree = better for qualitative traits; Bulk = better for quantitative traits or limited resources.</li>
+          <li>SSD (Single Seed Descent) is a modification that rapidly achieves homozygosity (2–3 generations per year in controlled conditions/speed breeding).</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="long-item qa">
+      <div class="long-q-head">
+        <div class="long-q-text">Write a detailed account of hybrid seed production technology in sunflower. Include the three-line system, isolation requirements, and roguing procedures.</div>
+        <div class="long-meta">Unit V &amp; VI | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oa" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag ta">Model Answer — Set A</div>
+        <div class="ans-h4">Sunflower Hybrid Seed Production — Three-Line System</div>
+        <p>Sunflower hybrids exploit CMS (Cytoplasmic Male Sterility). Three lines are involved:</p>
+        <ul>
+          <li><strong>A-line (CMS line):</strong> Female parent; cytoplasm carries male sterility factor (cms); nuclear genes cannot restore fertility. Produces no viable pollen.</li>
+          <li><strong>B-line (Maintainer line):</strong> Has normal cytoplasm and nuclear genes matching A-line; used to maintain/multiply A-line by crossing (A × B → A-line seeds). B-line has no role in commercial hybrid seed production.</li>
+          <li><strong>R-line (Restorer line):</strong> Carries nuclear restorer genes (Rf); when crossed with A-line (A × R), produces F₁ hybrid with fertile pollen. Commercial hybrid = A × R.</li>
+        </ul>
+        <div class="ans-h4">Planting Arrangement</div>
+        <p>In hybrid seed production field: A-line (female) planted in 3–4 rows : R-line (male) in 1–2 rows. Ratio typically 4:2 or 6:2 (female:male). Since sunflower is insect-pollinated, beehives (4–6 per hectare) are placed in/around the field for pollination.</p>
+        <div class="ans-h4">Isolation Requirements</div>
+        <ul>
+          <li>Foundation seed: 400 m isolation from other sunflower fields.</li>
+          <li>Certified hybrid seed: 300 m isolation.</li>
+          <li>Isolation from wild/weedy sunflower species also important.</li>
+        </ul>
+        <div class="ans-h4">Roguing Procedure</div>
+        <p>Roguing is the removal of off-type, diseased, and unwanted plants to maintain genetic purity:</p>
+        <ul>
+          <li><strong>Vegetative stage:</strong> Remove off-types based on leaf morphology, plant height, leaf color.</li>
+          <li><strong>Bud/flower stage:</strong> Most critical — check A-line for fertile-pollen-shedding plants (male fertile off-types must be removed before anther dehiscence).</li>
+          <li><strong>Maturity stage:</strong> Remove off-types based on head diameter, seed characters, maturity duration.</li>
+        </ul>
+        <div class="ans-h4">Seed Harvest and Processing</div>
+        <p>A-line heads harvested after full maturity; R-line stalks pushed down before harvest to prevent mixing. Seeds cleaned, dried to &lt;8% moisture, tested for germination (&gt;75%), genetic purity (&gt;98%), and labelled. Certified seed: tag color = blue.</p>
+        <div class="ans-h4">Checks for Male Sterility Maintenance</div>
+        <p>Periodically check A-line for any breakdown of male sterility. Any spontaneous restoration indicates contamination of CMS line — roguing is critical.</p>
+      </div>
+    </li>
+
+    <li class="long-item qa">
+      <div class="long-q-head">
+        <div class="long-q-text">Explain breeding strategies for developing varieties tolerant to abiotic stresses (drought and heat). What molecular and conventional approaches are used?</div>
+        <div class="long-meta">Unit IV | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oa" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag ta">Model Answer — Set A</div>
+        <div class="ans-h4">Importance of Abiotic Stress Breeding</div>
+        <p>Drought and heat are the most significant yield-limiting abiotic stresses globally, affecting ~50% of cereal production area. Climate change is increasing their severity and frequency, making development of tolerant varieties a top breeding priority.</p>
+        <div class="ans-h4">Physiological Basis of Tolerance</div>
+        <ul>
+          <li><strong>Drought:</strong> Plants respond through drought escape (early maturity), drought avoidance (deep roots, waxy cuticle, stomatal regulation), and drought tolerance (osmotic adjustment, antioxidant systems).</li>
+          <li><strong>Heat:</strong> Tolerance linked to membrane thermostability, heat shock proteins (HSPs), pollen viability, and continued photosynthesis at high temperatures.</li>
+        </ul>
+        <div class="ans-h4">Conventional Breeding Approaches</div>
+        <ol>
+          <li><strong>Introduction and selection:</strong> Identify tolerant genotypes in germplasm collections (ex-situ gene banks) and evaluate under managed stress environments.</li>
+          <li><strong>Hybridization + selection:</strong> Cross tolerant (donor) × high-yielding (susceptible parent); select in segregating generations under stress conditions.</li>
+          <li><strong>Backcross breeding:</strong> Introgress specific tolerance genes/QTLs from wild relatives or adapted donors into elite backgrounds (e.g., Sub1 gene for submergence tolerance in rice).</li>
+          <li><strong>Shuttle breeding:</strong> Alternate selection between stress and non-stress environments (CIMMYT model) to combine high yield with stress tolerance.</li>
+          <li><strong>Stability analysis:</strong> Multi-environment trials to identify stable and widely adapted genotypes.</li>
+        </ol>
+        <div class="ans-h4">Molecular/Innovative Approaches</div>
+        <ul>
+          <li><strong>QTL mapping and MAS:</strong> Identify QTLs for root depth (drought), pollen heat tolerance, canopy temperature; introgress using flanking markers. Example: <em>Dreb1</em>, <em>P5CS</em> genes for drought.</li>
+          <li><strong>Genomic Selection (GS):</strong> Uses genome-wide markers to predict breeding values; effective for polygenic stress tolerance traits with low heritability.</li>
+          <li><strong>CRISPR/Cas9 editing:</strong> Targeted editing of genes controlling stomatal density, ABA signaling pathways for improved drought tolerance.</li>
+          <li><strong>Transgenic approaches:</strong> Overexpression of HSP genes, LEA proteins, drought-responsive transcription factors (DREB/CBF family). Regulatory hurdles limit deployment.</li>
+          <li><strong>Speed breeding:</strong> Rapid generation advancement (3–6 cycles/year) to accelerate selection under controlled stress conditions.</li>
+          <li><strong>Phenotyping platforms:</strong> Infrared thermometry (canopy temperature), NDVI, root phenotyping platforms for high-throughput stress screening.</li>
+        </ul>
+        <div class="ans-h4">Conclusion</div>
+        <p>Successful climate-resilient variety development requires integrating conventional population improvement with modern genomics, supported by precise stress-phenotyping infrastructure. CGIAR centers (CIMMYT, ICRISAT, IRRI) lead global efforts, with national programs adapting and releasing locally adapted varieties.</p>
+      </div>
+    </li>
+
+  </ol>
+  <div class="paper-foot">— End of Set A — All questions are original to this set.</div>
+</div><!-- end paper A -->
+
+
+<!-- ========== SET B ========== -->
+<div class="paper" id="paper-B">
+  <div class="set-header">
+    <span class="set-label lb">B</span>
+    <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream)">Set B — Standard</div>
+    <div class="set-desc">No question is repeated from Set A. Click "Show Answer" to reveal each answer.</div></div>
+  </div>
+  <div class="instructions"><ul>
+    <li>Section I: 30 MCQs × 1 mark each. All questions are different from Set A.</li>
+    <li>Section II: 5 Long answer questions × 10 marks. All different from Set A.</li>
+  </ul></div>
+
+  <div class="sec-head blue">Section I — Multiple Choice Questions <span class="marks">30 × 1 = 30 Marks</span></div>
+  <ol class="mcq-list">
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The "secondary centre of diversity" of a crop is a region where:</div>
+        <div class="mcq-options"><span>(a) The crop was first domesticated</span><span>(b) Significant diversification occurred after migration from primary centre</span><span>(c) Wild relatives only are found</span><span>(d) No cultivation occurs</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Significant diversification occurred after migration</strong> — Example: India is a secondary centre for maize (primary = Mexico/Central America). Durum wheat in the Mediterranean is secondary; primary centre is Near East. Secondary centres can be as genetically rich as primary centres for certain traits.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Lentil (<em>Lens culinaris</em>) originated in the:</div>
+        <div class="mcq-options"><span>(a) South American Centre</span><span>(b) Central Asian and Near Eastern Centre</span><span>(c) Chinese Centre</span><span>(d) Abyssinian Centre</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Central Asian and Near Eastern Centre</strong> — Lentil was domesticated in the Near East (Fertile Crescent) ~8,000 BCE. Wild progenitor: <em>Lens culinaris</em> ssp. <em>orientalis</em>. The Central Asian centre also contributed diversity (Ethiopia/Abyssinia for some varieties).</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Cryopreservation for conservation of plant genetic resources uses:</div>
+        <div class="mcq-options"><span>(a) –20°C freezers</span><span>(b) Liquid nitrogen at –196°C</span><span>(c) Cold storage at 4°C</span><span>(d) Dry ice at –78°C</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Liquid nitrogen at –196°C</strong> — At –196°C, all biochemical processes cease, allowing indefinite storage. Used for recalcitrant seeds, pollen, meristems, and embryos that cannot be stored as dry seeds. Vitrification, encapsulation-dehydration, and droplet-vitrification are common cryopreservation protocols.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Quantitative traits are described by:</div>
+        <div class="mcq-options"><span>(a) Continuous variation controlled by many genes (polygenes)</span><span>(b) Discontinuous variation controlled by single genes</span><span>(c) Only environmental variation</span><span>(d) Maternal inheritance only</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(a) Continuous variation controlled by many genes (polygenes)</strong> — Quantitative traits: yield, plant height, days to maturity, grain weight. Governed by polygenes + environment. Statistical parameters (mean, variance, heritability, GCA/SCA) are used. Nilsson-Ehle's multiple factor hypothesis explained quantitative inheritance.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Mass selection is most effective in:</div>
+        <div class="mcq-options"><span>(a) Highly homozygous populations</span><span>(b) Heterogeneous cross-pollinated crop populations</span><span>(c) Vegetatively propagated crops only</span><span>(d) Inbred lines</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Heterogeneous cross-pollinated crop populations</strong> — Mass selection improves population mean by selecting superior phenotypes and bulking their seeds. Effective in open-pollinated populations (maize, rye, pearl millet). Limited by inability to control pollen source; seed parents selected, pollen parents are random.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Doubled haploids in plant breeding are produced by:</div>
+        <div class="mcq-options"><span>(a) Colchicine treatment of diploids</span><span>(b) Anther/microspore culture followed by chromosome doubling</span><span>(c) Gamma irradiation</span><span>(d) Wide hybridization alone</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Anther/microspore culture + chromosome doubling</strong> — Androgenesis produces haploid plants; colchicine treatment doubles chromosomes to produce DH (doubled haploid) plants — 100% homozygous in one generation. Valuable for speeding up breeding programs (normally requires 6–8 generations of selfing). Used in barley, wheat, rapeseed.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Self-incompatibility in cross-pollinated crops can be exploited for:</div>
+        <div class="mcq-options"><span>(a) Pure line development</span><span>(b) Hybrid seed production without emasculation</span><span>(c) Clonal propagation</span><span>(d) Polyploid production</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Hybrid seed production without emasculation</strong> — Gametophytic SI (GSI) in rye, brassica; Sporophytic SI (SSI) in brassica and sunflower. When SI lines are crossed, all seed produced is hybrid — no emasculation needed. Brassica vegetables use SI lines maintained by bud pollination.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Heritability (broad sense) is defined as the ratio of:</div>
+        <div class="mcq-options"><span>(a) Additive variance/phenotypic variance</span><span>(b) Total genotypic variance/phenotypic variance</span><span>(c) Environmental variance/phenotypic variance</span><span>(d) Dominance variance/additive variance</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Total genotypic variance / phenotypic variance (VG/VP)</strong> — Broad sense H² = VG/VP = (VA+VD+VI)/(VG+VE). Narrow sense h² = VA/VP — more important for selection response. High h² (>0.5) = selection efficient; low h² (&lt;0.3) = difficult to improve by phenotypic selection alone.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Which of the following is a biotic stress that plant breeders breed for resistance?</div>
+        <div class="mcq-options"><span>(a) Drought</span><span>(b) High temperature</span><span>(c) Rust (fungal disease)</span><span>(d) Soil salinity</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(c) Rust (fungal disease)</strong> — Biotic stresses: diseases (rust, blight, smut, powdery mildew), insect pests, nematodes, parasitic weeds. Rust resistance in wheat has been the focus of global breeding since the 1940s (Borlaug's work); gene-for-gene relationship governs resistance.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The protein quality in maize was improved by the gene:</div>
+        <div class="mcq-options"><span>(a) <em>waxy</em> gene</span><span>(b) <em>opaque-2</em> (QPM gene)</span><span>(c) <em>shrunken</em> gene</span><span>(d) <em>sugary</em> gene</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) <em>opaque-2</em> gene</strong> — Quality Protein Maize (QPM) developed by CIMMYT using <em>opaque-2</em> mutation doubles lysine and tryptophan content (essential amino acids deficient in normal maize). Modifier genes and endosperm hardness were incorporated to overcome soft endosperm (opaque phenotype) of original <em>o2</em> mutant.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">In seed certification, "rogue" refers to:</div>
+        <div class="mcq-options"><span>(a) A high-yielding plant</span><span>(b) Off-type, diseased, or volunteer plants removed from seed crop</span><span>(c) A new variety</span><span>(d) Wild relative</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Off-type, diseased, or volunteer plants removed from seed crop</strong> — Roguing maintains genetic purity of seed crop. Off-types are plants with different morphology from the declared variety; volunteers are plants from previous crop. Roguing is done at multiple stages (seedling, flowering, maturity).</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Foundation seed is produced from:</div>
+        <div class="mcq-options"><span>(a) Certified seed</span><span>(b) Breeder seed</span><span>(c) Truthfully labelled seed</span><span>(d) Commercial grain</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Breeder seed</strong> — Seed chain: Breeder Seed (golden yellow) → Foundation Seed (white) → Certified Seed (blue/azure) → Truthfully Labelled (TL) Seed (opal/green). Each class has standards for genetic purity, physical purity, germination%, and moisture.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Berseem (<em>Trifolium alexandrinum</em>) is a:</div>
+        <div class="mcq-options"><span>(a) Annual leguminous fodder crop, self-pollinated</span><span>(b) Annual leguminous fodder crop, cross-pollinated</span><span>(c) Perennial grass</span><span>(d) Oilseed crop</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Annual leguminous fodder crop, cross-pollinated</strong> — Berseem is the most important winter fodder crop in India. Cross-pollinated by insects. Isolation distance: 400 m (foundation), 200 m (certified). Seed production: 1000–1500 kg/ha; seed harvested when 30% pods are brown.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Coriander (<em>Coriandrum sativum</em>) mating system is:</div>
+        <div class="mcq-options"><span>(a) Strictly self-pollinated</span><span>(b) Predominantly cross-pollinated (insect-pollinated)</span><span>(c) Vegetatively propagated</span><span>(d) Wind-pollinated</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Predominantly cross-pollinated (insect-pollinated)</strong> — Coriander is predominantly cross-pollinated by insects (protandry — anthers mature before stigma). Isolation of 400 m (foundation) and 200 m (certified) is required. Seed production in Rajasthan, MP; seed yield 1200–1500 kg/ha.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">In rapeseed-mustard, hybrid varieties are commercially important because:</div>
+        <div class="mcq-options"><span>(a) They are cheaper to produce</span><span>(b) They show 20–30% yield advantage over open-pollinated varieties through heterosis</span><span>(c) They need no fertilizer</span><span>(d) They are self-incompatible by nature always</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) 20–30% yield advantage through heterosis</strong> — Heterosis in mustard/rapeseed exploits CMS (Ogu CMS) or self-incompatibility. Hybrid varieties like DMH-1 (DRMR) have demonstrated 20–30% yield advantage. However, high seed cost and farmer dependency are concerns.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">CIMMYT's shuttle breeding program improved wheat varieties for:</div>
+        <div class="mcq-options"><span>(a) Only grain size</span><span>(b) Wide adaptation, rust resistance, and semi-dwarfism (Green Revolution)</span><span>(c) Only photoperiod sensitivity</span><span>(d) Only disease resistance</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Wide adaptation, rust resistance, and semi-dwarfism</strong> — Borlaug's shuttle breeding (Mexico ↔ Sonora) selected for photoperiod insensitivity, wide adaptation, and semi-dwarfism (Rht genes). Combined with Norman Borlaug's work, it triggered the Green Revolution, boosting wheat yields 2–3× in India/Pakistan (Sonora 64, Lerma Rojo, Kalyan Sona).</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Gene pyramiding involves:</div>
+        <div class="mcq-options"><span>(a) Removing genes from a genome</span><span>(b) Stacking multiple resistance or quality genes into a single variety</span><span>(c) Creating polyploids</span><span>(d) Crossing two wild species</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Stacking multiple resistance/quality genes into a single variety</strong> — Gene pyramiding uses MAS to combine multiple resistance genes (e.g., <em>Yr10</em>, <em>Yr18</em>, <em>Yr24</em> for yellow rust in wheat) into one line. This provides durable resistance since the pathogen must overcome multiple mechanisms simultaneously.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">True-to-type seed refers to:</div>
+        <div class="mcq-options"><span>(a) Seed with highest germination</span><span>(b) Seed that is genetically pure and conforms to the varietal description</span><span>(c) Hybrid seed only</span><span>(d) Seed of wild species</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Genetically pure seed conforming to the varietal description</strong> — Genetic purity = percentage of plants that are true-to-type. Seed certification standards require &gt;99.0% for foundation seed and &gt;98.0% for certified seed in most crops. Roguing, isolation, and proper record-keeping ensure true-to-type seed.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Fennel (<em>Foeniculum vulgare</em>) seed production requires isolation from:</div>
+        <div class="mcq-options"><span>(a) No isolation needed</span><span>(b) Other fennel varieties (protandrous; cross-pollinated)</span><span>(c) Only wheat fields</span><span>(d) Rice fields</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Other fennel varieties (cross-pollinated)</strong> — Fennel is protandrous (cross-pollinated by insects and wind). Isolation distance: 400 m (foundation), 200 m (certified). One of India's major seed spice crops (Rajasthan, Gujarat). Seed yield: 1500–2000 kg/ha.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">In vegetatively propagated crops, the best variety type developed is:</div>
+        <div class="mcq-options"><span>(a) Pure line</span><span>(b) Synthetic variety</span><span>(c) Clone</span><span>(d) Composite variety</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(c) Clone</strong> — A clone is a group of genetically identical individuals derived from a single parent through vegetative propagation. Clones maintain all heterozygosity; a single superior individual can be multiplied indefinitely. Examples: potato, sugarcane, banana varieties (clones). Clonal selection is the main breeding method.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The harvest index (HI) refers to:</div>
+        <div class="mcq-options"><span>(a) Total dry matter produced</span><span>(b) Ratio of economic yield to total biological yield</span><span>(c) Number of grains per plant</span><span>(d) Root-to-shoot ratio</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Ratio of economic yield / total biological yield</strong> — HI = Economic yield / Biological yield. Modern semi-dwarf wheat/rice have HI of 0.45–0.55 vs traditional varieties (0.25–0.35). Green Revolution improved HI through semi-dwarfism (Rht genes in wheat; sd1 gene in rice), which reduced stem competition for assimilates.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Fenugreek (<em>Trigonella foenum-graecum</em>) belongs to the family:</div>
+        <div class="mcq-options"><span>(a) Apiaceae</span><span>(b) Asteraceae</span><span>(c) Fabaceae (Leguminosae)</span><span>(d) Lamiaceae</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(c) Fabaceae (Leguminosae)</strong> — Fenugreek is self-pollinated, unlike most seed spices. Isolation distance: 3 m (certified). Seed yield: 1000–1500 kg/ha. Important for its seeds (used as spice, fenugreek leaves, and pharmaceutical compounds — diosgenin, trigonelline).</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Genomic selection (GS) differs from MAS in that it:</div>
+        <div class="mcq-options"><span>(a) Uses fewer markers</span><span>(b) Uses genome-wide markers to predict all additive effects simultaneously (GEBV)</span><span>(c) Only works for disease resistance</span><span>(d) Does not require statistical models</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Genome-wide markers predict all additive effects simultaneously (GEBV)</strong> — GS uses training population with phenotype+genotype data to build a prediction model; breeding values of candidates estimated from markers alone (GEBV = Genomic Estimated Breeding Value). Effective for complex traits with many small-effect loci (yield, oil content).</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The Convention on Biological Diversity (CBD) relates to PGR conservation by:</div>
+        <div class="mcq-options"><span>(a) Restricting use of fertilizers</span><span>(b) Establishing access and benefit sharing (ABS) for genetic resources</span><span>(c) Banning hybridization</span><span>(d) Controlling seed prices</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Access and benefit sharing (ABS)</strong> — CBD (1993) establishes national sovereignty over genetic resources and requires fair ABS with providing countries. The Nagoya Protocol (2010) strengthens ABS. The International Treaty on PGRFA (ITPGRFA, 2004) provides multilateral ABS for food and agriculture crops.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Speed breeding technology allows:</div>
+        <div class="mcq-options"><span>(a) Breeding only in summer</span><span>(b) 3–6 crop generations per year using extended photoperiod/controlled conditions</span><span>(c) Instant genetic transformation</span><span>(d) Field-based drone selection</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) 3–6 crop generations per year</strong> — Speed breeding uses extended day length (22 h light), optimal temperature, and early harvest of immature seeds to accelerate generation time. Used for wheat, barley, chickpea. Enables rapid inbreeding (SSD-based) and reduces time to variety release by 4–5 years. Developed at University of Queensland/CSIRO.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The Indian Centre of origin (Hindustani Centre) contributed which of the following crops?</div>
+        <div class="mcq-options"><span>(a) Wheat and barley</span><span>(b) Rice, chickpea, eggplant, and cucumber</span><span>(c) Maize and potato</span><span>(d) Soybean and sorghum</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) Rice, chickpea, eggplant, and cucumber</strong> — The Indian (Hindustani) Centre is one of Vavilov's primary centres. It contributed rice (<em>Oryza sativa</em> indica type), chickpea, many vegetable species (brinjal, cucumber, bitter gourd), sugarcane (<em>Saccharum spontaneum</em>), and jute.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">Which is NOT a method of overcoming reproductive barriers in wide hybridization?</div>
+        <div class="mcq-options"><span>(a) Embryo rescue</span><span>(b) Chromosome doubling (colchicine)</span><span>(c) Radiation treatment only</span><span>(d) Protoplast fusion</span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(c) Radiation treatment only</strong> — Radiation (mutagenesis) does not overcome reproductive barriers per se. Embryo rescue saves abortive interspecific hybrid embryos. Chromosome doubling restores fertility in sterile interspecific hybrids. Protoplast fusion (somatic hybridization) bypasses sexual incompatibility barriers entirely.</div>
+      </div>
+    </li>
+
+    <li class="mcq-item q-num-b">
+      <div class="mcq-q-block">
+        <div class="mcq-q">The oat species used for cultivation is:</div>
+        <div class="mcq-options"><span>(a) <em>Avena strigosa</em></span><span>(b) <em>Avena sativa</em></span><span>(c) <em>Avena barbata</em></span><span>(d) <em>Avena fatua</em></span></div>
+      </div>
+      <button class="ans-btn" onclick="toggleMcq(this,'b')"><span class="arrow">▼</span> Show Answer</button>
+      <div class="ans-body">
+        <div class="ans-label lb">Answer</div>
+        <div class="mcq-ans-text lb"><strong>(b) <em>Avena sativa</em></strong> — Common oat (<em>Avena sativa</em>, 2n=6x=42, hexaploid) is the cultivated species used for grain, fodder, and β-glucan rich flour. <em>A. fatua</em> is the wild oat (weed). <em>A. byzantina</em> (red oat) is also cultivated. Oat is self-pollinated; origin: SW Asia/Mediterranean.</div>
+      </div>
+    </li>
+
+  </ol><!-- end MCQ B -->
+
+  <!-- LONG B -->
+  <div class="sec-head blue">Section II — Long Answer Questions <span class="marks">5 × 10 = 50 Marks</span></div>
+  <ol class="long-list">
+
+    <li class="long-item qb">
+      <div class="long-q-head">
+        <div class="long-q-text">Explain the genetics of quantitative and qualitative characters. How does heritability influence the choice of breeding method?</div>
+        <div class="long-meta">Unit II | 10 marks</div>
+      </div>
+      <button class="long-ans-btn ob" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tb">Model Answer — Set B</div>
+        <div class="ans-h4">Qualitative Characters</div>
+        <p>Governed by one or few major genes; show <strong>discontinuous variation</strong> (distinct classes); not significantly affected by environment. Examples: seed coat color, presence/absence of awns, disease resistance (vertical/race-specific). Obey Mendelian ratios; studied through χ² analysis. Genetic advance from selection = high because heritability is high.</p>
+        <div class="ans-h4">Quantitative Characters</div>
+        <p>Governed by <strong>polygenes</strong> (multiple genes with small, additive effects); show continuous variation; significantly influenced by environment. Examples: yield, grain weight, plant height, days to flowering, oil content. Statistical methods (ANOVA, regression, biometric genetics) are used. Nilsson-Ehle's multiple factor hypothesis and East's work on maize ear length explained quantitative inheritance.</p>
+        <div class="ans-h4">Genetic Components of Variance</div>
+        <ul>
+          <li><strong>VA (Additive variance):</strong> Due to average effects of alleles; fixable; determines narrow-sense heritability h² = VA/VP; response to selection.</li>
+          <li><strong>VD (Dominance variance):</strong> Due to intra-locus interaction; determines heterosis; lost on inbreeding.</li>
+          <li><strong>VI (Epistatic variance):</strong> Inter-locus interactions; complex and non-fixable in most cases.</li>
+          <li><strong>VE (Environmental variance):</strong> Non-genetic; includes GE interaction.</li>
+        </ul>
+        <div class="ans-h4">Heritability and Choice of Breeding Method</div>
+        <ul>
+          <li><strong>High heritability (h² > 0.5):</strong> Phenotype reliably reflects genotype → individual plant selection in early generations (F₂) is effective → pedigree method, pure line selection. Examples: grain color, disease resistance.</li>
+          <li><strong>Low heritability (h² &lt; 0.3):</strong> Environment masks genotypic differences → selection in early generations unreliable → delay selection to later generations when lines are more homozygous (bulk method, SSD) or use progeny testing, family selection, or genomic selection. Examples: yield, adaptation.</li>
+          <li><strong>Moderate heritability (0.3–0.5):</strong> Combined approaches; family selection (half-sib, full-sib selection) effective.</li>
+        </ul>
+        <p><strong>Genetic Advance (GA) = h² × S</strong> (selection differential) — shows expected improvement per generation. High h² and high selection intensity → high GA. In plant breeding, realized genetic gain per year = (h² × i × σP) / L, where i = selection intensity, σP = phenotypic SD, L = generation interval (years).</p>
+      </div>
+    </li>
+
+    <li class="long-item qb">
+      <div class="long-q-head">
+        <div class="long-q-text">Write a detailed account of hybrid seed production technology in rabi cereals (wheat and barley). What systems are available and what are the challenges?</div>
+        <div class="long-meta">Unit VI | 10 marks</div>
+      </div>
+      <button class="long-ans-btn ob" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tb">Model Answer — Set B</div>
+        <div class="ans-h4">Hybrid Wheat — Systems for Emasculation/Male Sterility</div>
+        <p>Hybrid wheat exploits heterosis (5–15% yield advantage) but faces challenges due to the self-pollinating nature and small flowers of wheat.</p>
+        <p><strong>1. Chemical Hybridizing Agents (CHAs):</strong></p>
+        <ul>
+          <li>Chemical compounds (e.g., Ethephon, SC2053, RH0007, Clofencet/Genesis) applied to wheat to induce male sterility in female parent.</li>
+          <li>Simple — no need for special CMS lines; any adapted variety can be female parent.</li>
+          <li>Disadvantages: Inconsistent male sterility across environments; phytotoxicity risk; high chemical cost.</li>
+        </ul>
+        <p><strong>2. Cytoplasmic Male Sterility (CMS):</strong></p>
+        <ul>
+          <li>CMS sources in wheat: T. cytoplasm (<em>T. timopheevii</em>), Aegilops kotschyi cytoplasm, Aegilops variabilis cytoplasm.</li>
+          <li>Three-line system: A (CMS) × B (maintainer) → A-line multiplication; A × R (restorer) → F₁ hybrid.</li>
+          <li>Restorer genes Rf3 and Rf4 restore pollen fertility in F₁.</li>
+          <li>Challenge: Limited restorer sources; T-cytoplasm associated with yield penalty.</li>
+        </ul>
+        <p><strong>3. Genetic Male Sterility (GMS):</strong></p>
+        <ul>
+          <li>Nuclear ms genes; easier to find restorers but difficult to maintain (50% male sterile:50% fertile ratio in field).</li>
+        </ul>
+        <div class="ans-h4">Hybrid Barley</div>
+        <ul>
+          <li>CMS system based on <em>H. vulgare</em> × <em>H. bulbosum</em> hybrids; ms1 nuclear gene also used.</li>
+          <li>Two-row vs six-row barley hybrids; primarily in Europe for feed grain.</li>
+          <li>Cross-pollination in barley is 1–5%; wind pollination must be optimized in seed production plots.</li>
+        </ul>
+        <div class="ans-h4">General Hybrid Seed Production Practices</div>
+        <ul>
+          <li>Female (A-line) and male (R-line) planted in alternating rows (typically 4:2 ratio).</li>
+          <li>Synchronization of flowering: Adjust sowing dates or use hormone treatment.</li>
+          <li>Wind pollination in wheat/barley; supplemental pollination by shaking or air blowing.</li>
+          <li>Roguing off-types from both A and R lines.</li>
+          <li>Harvest female rows separately; R-line cut before harvest to avoid mixing.</li>
+        </ul>
+        <div class="ans-h4">Challenges</div>
+        <ul>
+          <li>Heterosis in wheat is only 5–15% vs 20–30% in maize — less economic incentive.</li>
+          <li>High seed production cost due to small floret size (difficult manual emasculation).</li>
+          <li>Limited restorer gene sources in wheat.</li>
+          <li>Maintainer lines must have same agronomic background as CMS line.</li>
+          <li>Farmers must buy hybrid seed each year (no farm-saved seed).</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="long-item qb">
+      <div class="long-q-head">
+        <div class="long-q-text">Describe the major breeding objectives and procedures for improving biotic stress resistance in rabi crops. Explain the gene-for-gene concept.</div>
+        <div class="long-meta">Unit IV | 10 marks</div>
+      </div>
+      <button class="long-ans-btn ob" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tb">Model Answer — Set B</div>
+        <div class="ans-h4">Importance of Biotic Stress Resistance Breeding</div>
+        <p>Biotic stresses (diseases, insects, nematodes) cause 20–40% yield losses globally. Developing resistant varieties is the most economical and environmentally safe control strategy.</p>
+        <div class="ans-h4">Gene-for-Gene Concept (Flor, 1942–1956)</div>
+        <p>H.H. Flor, working on flax rust (<em>Melampsora lini</em>), proposed: <em>"For each gene in the host that conditions resistance, there is a specific gene in the pathogen that conditions avirulence."</em></p>
+        <ul>
+          <li>Host <strong>R gene</strong> ↔ Pathogen <strong>Avr gene</strong> → Incompatible interaction = <strong>Resistance</strong> (HR — hypersensitive response)</li>
+          <li>r gene + avr gene, or any mismatch → Compatible interaction = <strong>Susceptibility</strong></li>
+          <li>This explains race-specificity; a single mutation in pathogen Avr gene can overcome host R gene (boom and bust cycle).</li>
+        </ul>
+        <p><strong>Durable resistance strategies:</strong> Use slow-rusting (quantitative/partial resistance) genes like <em>Lr34</em>, <em>Yr18</em>, <em>Lr46</em> in wheat; gene pyramiding with multiple R genes; multilines.</p>
+        <div class="ans-h4">Breeding Procedures for Disease Resistance</div>
+        <ol>
+          <li><strong>Identify sources of resistance:</strong> Screen germplasm collections, wild relatives, and gene bank accessions for resistance under controlled (artificial inoculation) and field conditions.</li>
+          <li><strong>Hybridization:</strong> Cross resistant donor with susceptible high-yielding parent.</li>
+          <li><strong>Screening in segregating generations:</strong> Inoculate F₂/F₃ populations with target pathogen race(s); select resistant plants (low disease score/infection type).</li>
+          <li><strong>Backcross breeding:</strong> For introgression of single major R gene without disturbing elite genetic background (e.g., Lr transfer from <em>T. monococcum</em> to bread wheat).</li>
+          <li><strong>MAS for resistance genes:</strong> Use flanking markers to select R gene carriers without inoculation; valuable for seedling screens with quarantine pathogens.</li>
+          <li><strong>Multi-environment testing:</strong> Evaluate advanced lines at hotspot locations with natural disease pressure and multiple pathogen races.</li>
+          <li><strong>Gene pyramiding:</strong> Stack <em>Yr10 + Yr18 + Yr31</em> for durable yellow rust resistance using MAS.</li>
+        </ol>
+        <div class="ans-h4">Important Disease Targets in Rabi Crops</div>
+        <ul>
+          <li><strong>Wheat:</strong> Yellow rust (<em>Puccinia striiformis</em>), Brown rust (<em>P. triticina</em>), Loose smut (<em>Ustilago tritici</em>), Karnal bunt (<em>Tilletia indica</em>).</li>
+          <li><strong>Barley:</strong> Powdery mildew (<em>Blumeria graminis</em>), Stripe disease, Net blotch.</li>
+          <li><strong>Chickpea:</strong> Ascochyta blight (<em>Ascochyta rabiei</em>), Fusarium wilt.</li>
+          <li><strong>Lentil:</strong> Stemphylium blight, Rust (<em>Uromyces viciae-fabae</em>).</li>
+          <li><strong>Mustard:</strong> White rust (<em>Albugo candida</em>), Alternaria blight, Sclerotinia stem rot.</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="long-item qb">
+      <div class="long-q-head">
+        <div class="long-q-text">Explain seed production technology in cross-pollinated fodder crops — Berseem and Lucerne. What are the key differences in their seed production methods?</div>
+        <div class="long-meta">Unit V | 10 marks</div>
+      </div>
+      <button class="long-ans-btn ob" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tb">Model Answer — Set B</div>
+        <div class="ans-h4">Berseem (<em>Trifolium alexandrinum</em>) Seed Production</div>
+        <p><strong>Nature:</strong> Annual, cross-pollinated leguminous fodder crop; insect-pollinated (bees). Centre of origin: Mediterranean/Egypt.</p>
+        <p><strong>Isolation distance:</strong> Foundation seed — 400 m; Certified seed — 200 m from other berseem varieties or wild clovers.</p>
+        <p><strong>Land selection and field preparation:</strong> Well-drained loam/clay loam soil; avoid fields with volunteer berseem or clovers; sow in Oct–Nov.</p>
+        <p><strong>Seed rate and sowing:</strong> 5–6 kg/ha for seed crop (wider spacing 30 cm rows vs fodder crop); shallow sowing (1–1.5 cm depth).</p>
+        <p><strong>Management:</strong> Only 1–2 cuttings taken (to allow energy for seed production); last cutting 45–50 days before flowering. Adequate irrigation, no lodging.</p>
+        <p><strong>Bee colonies:</strong> Place 4–6 bee hives/ha at flower initiation; critical for seed set since tripping mechanism requires bee force.</p>
+        <p><strong>Roguing:</strong> Remove off-types based on leaf shape, leaflet markings, and flower color at seedling and flowering stages.</p>
+        <p><strong>Harvest:</strong> When 60–70% pods are brown; early morning harvest to avoid shattering. Seed yield: 300–500 kg/ha.</p>
+        <p><strong>Post-harvest:</strong> Dry to &lt;10% moisture; clean and test for germination, genetic purity, and physical purity.</p>
+        <div class="ans-h4">Lucerne/Alfalfa (<em>Medicago sativa</em>) Seed Production</div>
+        <p><strong>Nature:</strong> Perennial cross-pollinated legume; insect-pollinated; requires tripping mechanism by bees (<em>Megachile</em>, <em>Apis</em>). 2n=4x=32 (autotetraploid).</p>
+        <p><strong>Isolation distance:</strong> Foundation — 400 m; Certified — 300 m.</p>
+        <p><strong>Establishment:</strong> Sow in Oct–Nov; rows 45–60 cm apart; seed crop stand maintained for 3–4 years.</p>
+        <p><strong>Cutting management:</strong> Allow 1–2 cuttings in establishment year; in subsequent years, allow one early cutting (to remove insect pests), then allow seed crop to develop fully.</p>
+        <p><strong>Bee requirement:</strong> More critical than berseem — 6–8 bee hives/ha essential. Lucerne flower tripping by bees is critical for seed set.</p>
+        <p><strong>Weed control:</strong> Critical in lucerne — perennial crop allows weed buildup; hand-weeding and selective herbicides used.</p>
+        <p><strong>Harvest:</strong> When 50–60% pods turn brown; combine harvester or manual cutting at cool of day. Seed yield: 200–400 kg/ha.</p>
+        <div class="ans-h4">Key Differences: Berseem vs Lucerne</div>
+        <ul>
+          <li>Berseem = annual; lucerne = perennial (seed crop lasts 3–4 years).</li>
+          <li>Berseem isolation = 200–400 m; lucerne = 300–400 m.</li>
+          <li>Lucerne requires more bee density (6–8 hives vs 4–6 for berseem).</li>
+          <li>Lucerne seed yield more variable due to perennial nature and environment.</li>
+          <li>Lucerne has specific cutting management to maximize seed yield from perennial stand.</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="long-item qb">
+      <div class="long-q-head">
+        <div class="long-q-text">Describe the ideotype concept in plant breeding and discuss how climate-resilient ideotypes are designed for future rabi crops.</div>
+        <div class="long-meta">Unit VI | 10 marks</div>
+      </div>
+      <button class="long-ans-btn ob" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tb">Model Answer — Set B</div>
+        <div class="ans-h4">Ideotype Concept</div>
+        <p>C.M. Donald (1968) defined a <strong>crop ideotype</strong> as "a biological model which is expected to perform or behave in a predictable manner within a defined environment." Rather than selecting within existing genetic variation, breeders first define the ideal plant architecture and then breed towards it.</p>
+        <p><strong>Donald's wheat ideotype (1968):</strong></p>
+        <ul>
+          <li>Single culm (no tillers) → less intra-plant competition</li>
+          <li>Short, stiff stem (semi-dwarf)</li>
+          <li>Erect, small, thick leaves with high chlorophyll</li>
+          <li>Erect ear with large number of florets</li>
+          <li>High harvest index (0.5–0.6)</li>
+          <li>Strong, persistent root system</li>
+        </ul>
+        <p>This "communal ideotype" concept was later modified — modern wheat ideotypes include profuse tillering and multiple stems for yield buffering under variable environments.</p>
+        <div class="ans-h4">Components of a Modern Wheat Ideotype</div>
+        <ul>
+          <li>Semi-dwarf with erect flag leaf (reduces lodging, improves light interception).</li>
+          <li>Stay-green trait (delayed leaf senescence — prolongs grain filling).</li>
+          <li>More grains/spike (high spike fertility) rather than very large individual grains.</li>
+          <li>Photoperiod insensitivity and early maturity for wide adaptation.</li>
+          <li>Deep/extensive root system for water/nutrient uptake.</li>
+          <li>High HI (0.50–0.55).</li>
+        </ul>
+        <div class="ans-h4">Climate-Resilient Ideotype — Future Rabi Crops</div>
+        <p>Given projected climate change (rising temperatures, erratic rainfall, terminal heat stress), future rabi crop ideotypes are being redefined:</p>
+        <ul>
+          <li><strong>Heat tolerance:</strong> Membrane thermostability, pollen viability at high temperatures, canopy cooling via stomatal conductance, heat shock protein expression. Evaluate with canopy temperature (infrared thermometry).</li>
+          <li><strong>Drought tolerance:</strong> Deep rooting (ideotype includes root depth >1.5 m), high water use efficiency (WUE), rapid early ground cover, osmotic adjustment, and ABA-regulated stomatal behavior.</li>
+          <li><strong>Early maturity:</strong> Shorter crop cycle escapes terminal heat/drought ("drought escape"). Important for lentil, chickpea, wheat in changing environments.</li>
+          <li><strong>Nitrogen use efficiency (NUE):</strong> Efficient uptake and remobilization; reduced fertilizer demand — important for sustainable intensification.</li>
+          <li><strong>Disease resistance packages:</strong> Multiple R genes stacked (gene pyramiding); durable adult plant resistance (APR) genes like Lr34, Yr18 in wheat.</li>
+          <li><strong>Quality traits:</strong> Improved grain protein, micronutrient density (Zn, Fe biofortification), beta-glucan for barley, omega fatty acids for oilseeds.</li>
+        </ul>
+        <div class="ans-h4">Tools to Achieve Climate-Resilient Ideotypes</div>
+        <ul>
+          <li>High-throughput phenotyping (drones, hyperspectral imaging, LiDAR for root architecture).</li>
+          <li>Genomic selection models trained on stress environments.</li>
+          <li>Speed breeding to rapidly cycle through generations.</li>
+          <li>Participatory variety selection with farmers in target environments.</li>
+          <li>Pre-breeding to bring novel alleles from wild relatives and landraces into elite backgrounds.</li>
+        </ul>
+      </div>
+    </li>
+
+  </ol>
+  <div class="paper-foot">— End of Set B — All questions are original to this set and different from Set A.</div>
+</div><!-- end paper B -->
+
+
+<!-- ========== SET C (EASY) ========== -->
+<div class="paper" id="paper-C">
+  <div class="set-header">
+    <span class="set-label lc">C</span>
+    <div><div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--cream)">Set C — Easy / Practice Set</div>
+    <div class="set-desc">Recall-level and straightforward questions. Click "Show Answer" after each question.</div></div>
+  </div>
+  <div class="instructions"><ul>
+    <li>This set is suitable for quick revision and practice.</li>
+    <li>MCQs are direct recall. Long answers require key points only.</li>
+    <li>No question repeated from Sets A or B.</li>
+  </ul></div>
+
+  <div class="sec-head gold">Section I — Easy MCQs <span class="marks">30 × 1 = 30 Marks</span></div>
+  <ol class="mcq-list">
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Plant breeding means:</div><div class="mcq-options"><span>(a) Growing plants in a laboratory</span><span>(b) Developing improved plant varieties through genetic manipulation</span><span>(c) Watering plants regularly</span><span>(d) Removing weeds</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Developing improved plant varieties through genetic manipulation</strong> — Plant breeding is the art and science of changing the genetics of plants to produce desired characteristics — higher yield, better quality, stress tolerance, etc. It is a key tool for food security.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Hybridization in plant breeding means:</div><div class="mcq-options"><span>(a) Growing a plant in water</span><span>(b) Crossing two genetically different parents to produce offspring</span><span>(c) Applying fertilizer to plants</span><span>(d) Pruning plants</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Crossing two genetically different parents</strong> — Hybridization creates new genetic combinations by crossing two parents. F₁ generation may show heterosis. Hybridization is the most important source of new variation for plant breeders.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">The main objective of plant breeding is:</div><div class="mcq-options"><span>(a) To reduce plant height only</span><span>(b) To improve crop yield, quality, and stress tolerance</span><span>(c) To make plants look beautiful</span><span>(d) To eliminate all genetic variation</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) To improve crop yield, quality, and stress tolerance</strong> — Major objectives: higher yield, disease/pest resistance, drought/heat tolerance, quality improvement (protein, oil, vitamins), wide adaptability, improved agronomic characters (plant height, maturity, non-shattering).</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Which of the following is an example of a self-pollinated rabi crop?</div><div class="mcq-options"><span>(a) Maize</span><span>(b) Wheat</span><span>(c) Sunflower</span><span>(d) Rye</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Wheat</strong> — Wheat, barley, oats, chickpea, lentil, and pea are self-pollinated rabi crops. Sunflower and rye are cross-pollinated. Maize is a kharif cross-pollinated crop. Self-pollinated crops are highly homozygous in cultivated forms.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">A "variety" in plant breeding is:</div><div class="mcq-options"><span>(a) A type of fertilizer</span><span>(b) A group of plants with distinct, uniform, and stable characteristics</span><span>(c) A species of wild plant</span><span>(d) A method of irrigation</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) A group of plants with distinct, uniform, and stable characteristics</strong> — A variety (cultivar) must be DUS — Distinct (from other varieties), Uniform (within itself), and Stable (across generations). DUS testing is required for variety registration under PPV&FRA Act, 2001 in India.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">What is a "gene bank"?</div><div class="mcq-options"><span>(a) A financial bank for farmers</span><span>(b) A facility that stores genetic material (seeds, plants) for conservation</span><span>(c) A field where wild plants grow</span><span>(d) A type of fertilizer store</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) A facility that stores genetic material</strong> — Gene banks store seeds at low temperature (−20°C) and low humidity to maintain viability for decades. India's national gene bank is at NBPGR (New Delhi) with 400,000+ accessions. The Svalbard Global Seed Vault (Norway) is the world's largest backup gene bank.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">The term "landrace" means:</div><div class="mcq-options"><span>(a) A commercial hybrid variety</span><span>(b) A traditional, locally adapted variety developed by farmers over generations</span><span>(c) A wild plant species</span><span>(d) A laboratory-produced GMO</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) A traditional, locally adapted variety</strong> — Landraces are dynamic populations developed by farmers through centuries of selection under local conditions. They are genetically diverse, locally adapted, and may carry rare alleles not found in modern varieties. Example: Desi wheat landraces, basmati rice.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Emasculation in plant breeding means:</div><div class="mcq-options"><span>(a) Adding fertilizer to plants</span><span>(b) Removing the anthers (male organs) from a flower before pollen shed to prevent self-pollination</span><span>(c) Watering the plants</span><span>(d) Removing the leaves</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Removing anthers before pollen shed</strong> — Emasculation is done on the female parent to prevent self-fertilization; after emasculation, pollen from the desired male parent is applied (artificial pollination). Methods: forceps, suction, hot water (thermocasration in tomato), or hand-bagging.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">What does F₁ stand for in plant breeding?</div><div class="mcq-options"><span>(a) First Fertilized generation</span><span>(b) First Filial generation — offspring of the initial cross</span><span>(c) Final Flowering stage</span><span>(d) Fully Fixed genotype</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) First Filial generation</strong> — F₁ = offspring of the P (parental) cross. F₁ is typically heterozygous and may show hybrid vigor (heterosis). F₂ = offspring of F₁ × F₁; shows segregation. F₁ hybrids are used commercially in maize, sunflower, tomato, etc.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Green Revolution in India was associated with development of:</div><div class="mcq-options"><span>(a) Tall, traditional wheat varieties</span><span>(b) Semi-dwarf, high-yielding wheat and rice varieties</span><span>(c) Organic farming only</span><span>(d) Hybrid maize only</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Semi-dwarf, high-yielding wheat and rice varieties</strong> — Green Revolution (1960s–70s): Semi-dwarf wheat (Sonora 64, Kalyan Sona, WG 357) by Borlaug/CIMMYT + IR-8 rice (IRRI). India's wheat production rose from 12 MT (1966) to 20 MT (1971). M.S. Swaminathan led adoption in India.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Mutation breeding uses ______ to create new genetic variation:</div><div class="mcq-options"><span>(a) Cross-pollination</span><span>(b) Physical (radiation) or chemical mutagens to induce mutations</span><span>(c) Vegetative propagation</span><span>(d) Grafting</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Physical or chemical mutagens</strong> — Physical mutagens: X-rays, gamma rays (Cobalt-60), UV. Chemical mutagens: EMS (ethyl methanesulfonate), NMU. Mutation breeding produced semi-dwarf barley (Carlsberg II), erect-leaf groundnut, non-shattering sesame. FAO/IAEA Mutant Variety Database has 3,000+ released mutant varieties.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Which of the following is an oilseed rabi crop?</div><div class="mcq-options"><span>(a) Wheat</span><span>(b) Rice</span><span>(c) Mustard</span><span>(d) Maize</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(c) Mustard</strong> — Rabi oilseed crops: mustard (<em>Brassica juncea</em>), rapeseed (<em>B. napus/B. rapa</em>), linseed (<em>Linum usitatissimum</em>). Sunflower is a kharif/rabi oilseed. Mustard is the most important rabi oilseed in India (Rajasthan, UP, Haryana).</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">A "clone" in plant breeding is:</div><div class="mcq-options"><span>(a) A hybrid variety</span><span>(b) A genetically identical group of individuals derived from a single parent by vegetative propagation</span><span>(c) A wild species</span><span>(d) An inbred line</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Genetically identical individuals from vegetative propagation</strong> — Clones are genetically uniform and maintain all heterozygosity of the parent. Potato varieties (e.g., Kufri Jyoti), sugarcane (Co86032), and banana are all clones. Clonal selection is the primary breeding method for these crops.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Seed germination percentage is tested to:</div><div class="mcq-options"><span>(a) Measure seed weight</span><span>(b) Determine the proportion of viable seeds that will germinate under standard conditions</span><span>(c) Check seed color</span><span>(d) Measure seed size</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Proportion of viable seeds that germinate under standard conditions</strong> — Minimum germination standards: wheat ≥85%, chickpea ≥85%, sunflower ≥75% (certified seed). ISTA (International Seed Testing Association) protocols specify substrate, temperature, duration for each crop's germination test.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Hybrid vigor (heterosis) means:</div><div class="mcq-options"><span>(a) Inbreeding depression</span><span>(b) The superiority of F₁ hybrids over their parents for one or more traits</span><span>(c) Genetic uniformity</span><span>(d) Pathogen resistance only</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Superiority of F₁ hybrids over their parents</strong> — Heterosis = F₁ performance > mid-parent (mid-parent heterosis) or > better parent (better-parent heterosis). Commercial heterosis exploits better-parent/standard heterosis. Explained by dominance hypothesis (complementation of recessive deleterious alleles) and overdominance hypothesis.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Isolation distance in seed production is maintained to:</div><div class="mcq-options"><span>(a) Improve soil fertility</span><span>(b) Prevent cross-pollination and genetic contamination from other varieties/crops</span><span>(c) Increase plant height</span><span>(d) Reduce irrigation needs</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Prevent cross-pollination and genetic contamination</strong> — Isolation prevents pollen from nearby plants of other varieties from fertilizing the seed crop. Cross-pollinated crops need much larger isolation distances (100s of meters) than self-pollinated crops (3–10 m).</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Which rabi pulse has its origin in the Near East and Mediterranean?</div><div class="mcq-options"><span>(a) Cowpea</span><span>(b) Field pea (<em>Pisum sativum</em>)</span><span>(c) Urd bean</span><span>(d) Moth bean</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Field pea (<em>Pisum sativum</em>)</strong> — Field pea originated in the Near East (Turkey, Syria) and was one of the first domesticated crops (~8,000 BCE). Famous as Mendel's experimental plant. Self-pollinated; 2n=14. Centre of diversity: Near East + Mediterranean + Ethiopia.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">GMO stands for:</div><div class="mcq-options"><span>(a) General Manure Organization</span><span>(b) Genetically Modified Organism</span><span>(c) Global Monitoring Output</span><span>(d) Germplasm Management Operation</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Genetically Modified Organism</strong> — A GMO contains a transgene (foreign gene) introduced through genetic engineering. Examples: Bt cotton (Cry genes from <em>Bacillus thuringiensis</em>), Bt brinjal, Golden Rice. In India, only Bt cotton is commercially approved (since 2002). Regulatory oversight by GEAC (Genetic Engineering Appraisal Committee).</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Photosynthesis occurs mainly in the:</div><div class="mcq-options"><span>(a) Roots</span><span>(b) Green leaves (chloroplasts)</span><span>(c) Seeds</span><span>(d) Flowers</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Green leaves (chloroplasts)</strong> — Plants convert CO₂ + H₂O using light energy into glucose and O₂. For breeders, improving photosynthetic efficiency (e.g., Rubisco activity, leaf area index, radiation use efficiency) is a key future yield improvement target (C4 rice project; RIPE project).</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Roguing in a seed crop means:</div><div class="mcq-options"><span>(a) Irrigating the crop</span><span>(b) Removing diseased, off-type, and weedy plants from the seed production field</span><span>(c) Harvesting the crop early</span><span>(d) Adding manure to the field</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Removing diseased, off-type, and weedy plants</strong> — Roguing is essential for maintaining genetic purity of certified seed. Rogue plants are uprooted and removed from the field. Done at vegetative, flowering, and grain-filling/maturity stages. Number of roguing operations varies by crop and seed class.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">The Seed Act in India that governs seed quality is:</div><div class="mcq-options"><span>(a) Fertilizer Act 1985</span><span>(b) Seeds Act, 1966</span><span>(c) Pest Control Act</span><span>(d) Agriculture Act 1947</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Seeds Act, 1966</strong> — The Seeds Act (1966) and Seeds Rules (1968) regulate quality, sale, storage, and transport of seeds in India. Seed certification is done by State Seed Certification Agencies (SSCAs). The PPV&FRA Act (2001) protects plant breeders' rights and farmers' rights.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Which crop is Mendel's model organism for genetics?</div><div class="mcq-options"><span>(a) Maize</span><span>(b) Garden pea (<em>Pisum sativum</em>)</span><span>(c) Wheat</span><span>(d) Tomato</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Garden pea (<em>Pisum sativum</em>)</strong> — Gregor Mendel (1856–1863) used 7 pairs of contrasting characters in garden pea to formulate the Laws of Segregation and Independent Assortment. Pea was chosen for its ease of cultivation, many true-breeding characters, and ability to self-pollinate or cross-pollinate easily.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Which of the following is a rabi pulse crop?</div><div class="mcq-options"><span>(a) Urd bean</span><span>(b) Moong bean</span><span>(c) Chickpea</span><span>(d) Cowpea</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(c) Chickpea</strong> — Rabi pulses: chickpea, lentil, field pea, rajma (kidney bean in hills). Kharif pulses: moong, urd, cowpea, pigeonpea (arhar). Chickpea is the most important rabi pulse in India (Madhya Pradesh, Rajasthan, Maharashtra).</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">In India, ICAR stands for:</div><div class="mcq-options"><span>(a) Indian Council for Agriculture and Research</span><span>(b) Indian Council of Agricultural Research</span><span>(c) International Centre for Agriculture Research</span><span>(d) Indian Committee for Agriculture Regulation</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Indian Council of Agricultural Research</strong> — ICAR (established 1929) is the apex body for coordinating, guiding, and managing research and education in agriculture in India. Key institutes: IARI (New Delhi), NBPGR, ICARDA collaborates on rabi crops. State Agricultural Universities (SAUs) also conduct breeding programs.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Which colour tag is used for certified seed bags in India?</div><div class="mcq-options"><span>(a) Golden yellow</span><span>(b) White</span><span>(c) Blue/Azure</span><span>(d) Red</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(c) Blue/Azure</strong> — India's seed tag colour code: Breeder seed = Golden Yellow, Foundation seed (Generations I &amp; II) = White, Certified seed = Azure Blue, Truthfully Labelled seed = Opal Green. Tag colours help farmers quickly identify seed class at a glance.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">Haploid plants have:</div><div class="mcq-options"><span>(a) Double the normal chromosome number</span><span>(b) Half the normal (somatic) chromosome number</span><span>(c) Normal chromosome number</span><span>(d) No chromosomes</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Half the normal chromosome number (n)</strong> — Haploids have the gametic chromosome number. They are completely sterile unless chromosome doubled (→ doubled haploid = 2n, fully homozygous). Used in breeding to rapidly fix traits in one generation. Anther culture of wheat F₁ hybrids produces haploids → doubled haploid lines.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">The practice of growing two or more crops simultaneously on the same piece of land is:</div><div class="mcq-options"><span>(a) Crop rotation</span><span>(b) Intercropping</span><span>(c) Monoculture</span><span>(d) Fallowing</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Intercropping</strong> — Intercropping (e.g., wheat + mustard; chickpea + linseed) is common in India. From a breeding perspective, varieties for intercropping systems need different plant architecture ideotypes — shorter crops, different maturity. Participatory breeding programs design varieties for these systems.</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">In plant breeding, "selection" means:</div><div class="mcq-options"><span>(a) Buying the best fertilizer</span><span>(b) Choosing the best-performing plants from a population to use as parents for the next generation</span><span>(c) Harvesting only the biggest seeds</span><span>(d) Pruning extra branches</span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(b) Choosing best-performing plants as parents</strong> — Selection is the differential reproduction of genotypes. It increases the frequency of desirable alleles. The genetic gain from selection depends on heritability, selection intensity, and phenotypic standard deviation: ΔG = h² × S (selection differential).</div></div></li>
+
+    <li class="mcq-item q-num-c"><div class="mcq-q-block"><div class="mcq-q">The scientific name of chickpea is:</div><div class="mcq-options"><span>(a) <em>Lens culinaris</em></span><span>(b) <em>Pisum sativum</em></span><span>(c) <em>Cicer arietinum</em></span><span>(d) <em>Vicia faba</em></span></div></div><button class="ans-btn" onclick="toggleMcq(this,'c')"><span class="arrow">▼</span> Show Answer</button><div class="ans-body"><div class="ans-label lc">Answer</div><div class="mcq-ans-text lc"><strong>(c) <em>Cicer arietinum</em></strong> — Chickpea (<em>Cicer arietinum</em>) is the most important rabi pulse in India; 2n=16; family Fabaceae. Two main types: Desi (small, angular, dark) and Kabuli (large, cream, smooth coat). Origin: South-West Asian and Mediterranean centres. Wild progenitor: <em>C. reticulatum</em>.</div></div></li>
+
+  </ol><!-- end MCQ C -->
+
+  <!-- LONG C -->
+  <div class="sec-head gold">Section II — Short Long Answer Questions <span class="marks">5 × 10 = 50 Marks</span></div>
+  <ol class="long-list">
+
+    <li class="long-item qc">
+      <div class="long-q-head">
+        <div class="long-q-text">What is a "centre of origin"? Name any four of Vavilov's centres and one crop from each.</div>
+        <div class="long-meta">Unit I | Easy | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oc" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tc">Answer — Set C</div>
+        <div class="ans-h4">Centre of Origin — Definition</div>
+        <p>A centre of origin is a geographical region where a crop plant was first domesticated from its wild ancestors and shows the greatest diversity of related species and varieties. N.I. Vavilov identified 8 primary centres based on diversity mapping of cultivated plants.</p>
+        <div class="ans-h4">Four of Vavilov's Centres with Example Crops</div>
+        <ul>
+          <li><strong>1. Near Eastern (South-West Asian) Centre — Fertile Crescent:</strong> Wheat (<em>Triticum aestivum</em>), barley (<em>Hordeum vulgare</em>), lentil (<em>Lens culinaris</em>), pea (<em>Pisum sativum</em>). This is the most important centre for rabi cereals and pulses.</li>
+          <li><strong>2. Indian (Hindustani) Centre:</strong> Rice (<em>Oryza sativa</em>), chickpea (<em>Cicer arietinum</em>), eggplant/brinjal (<em>Solanum melongena</em>), sugarcane (<em>Saccharum officinarum</em>).</li>
+          <li><strong>3. Mediterranean Centre:</strong> Oats (<em>Avena sativa</em>), beet (<em>Beta vulgaris</em>), olive (<em>Olea europaea</em>), many forage legumes.</li>
+          <li><strong>4. South American Centre:</strong> Potato (<em>Solanum tuberosum</em>), tomato (<em>Lycopersicon esculentum</em>), groundnut (<em>Arachis hypogaea</em>), rubber (<em>Hevea brasiliensis</em>).</li>
+        </ul>
+        <p><strong>Significance:</strong> Centres of origin have the highest genetic diversity for each crop — wild relatives, landraces, and primitive forms. This diversity is the raw material for plant breeding programs. Knowing the centre of origin guides germplasm collection missions.</p>
+      </div>
+    </li>
+
+    <li class="long-item qc">
+      <div class="long-q-head">
+        <div class="long-q-text">What is the difference between in-situ and ex-situ conservation? Give two examples of each.</div>
+        <div class="long-meta">Unit II | Easy | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oc" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Detailed Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tc">Answer — Set C</div>
+        <div class="ans-h4">In-Situ Conservation</div>
+        <p>In-situ means "in place." Conservation of biodiversity in the natural habitat where the plant evolved and continues to evolve. Dynamic conservation — plants continue to evolve and adapt.</p>
+        <p><strong>Examples:</strong></p>
+        <ul>
+          <li><strong>Biosphere reserves, national parks, wildlife sanctuaries:</strong> Protect wild relatives of crop plants in their natural ecosystems (e.g., Vavilov Centre of origin regions). Nanda Devi Biosphere Reserve protects wild wheat relatives.</li>
+          <li><strong>On-farm conservation:</strong> Farmers maintain traditional landraces and local varieties in their fields across generations. Example: rice landrace diversity in Jeypore tract of Odisha; basmati farmers in Punjab/Haryana maintaining traditional aromatic rices.</li>
+        </ul>
+        <div class="ans-h4">Ex-Situ Conservation</div>
+        <p>Ex-situ means "outside place." Conservation of genetic resources away from their natural habitat — in controlled facilities.</p>
+        <p><strong>Examples:</strong></p>
+        <ul>
+          <li><strong>Seed banks (gene banks):</strong> Seeds stored at low temperature (−20°C) and low humidity. NBPGR National Gene Bank (New Delhi) stores 400,000+ accessions. Svalbard Global Seed Vault (Norway) backs up 1.3 million accessions from gene banks worldwide.</li>
+          <li><strong>Field gene banks:</strong> Living collections of vegetatively propagated or recalcitrant-seeded species (banana, cocoa, cassava, jackfruit) maintained as plants in field plots. NRC for Banana (Trichy) maintains banana/plantain diversity.</li>
+        </ul>
+        <div class="ans-h4">Comparison</div>
+        <ul>
+          <li>In-situ: Dynamic (evolution continues), cost-effective for large areas but vulnerable to habitat destruction.</li>
+          <li>Ex-situ: Static (no further evolution), safe from habitat loss, accessible to breeders, but requires regular monitoring and regeneration.</li>
+          <li>Both are complementary — not alternatives. The CBD (1993) and ITPGRFA (2004) encourage both approaches.</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="long-item qc">
+      <div class="long-q-head">
+        <div class="long-q-text">What is seed certification? Describe the four classes of certified seed in India with their tag colours.</div>
+        <div class="long-meta">Unit V | Easy | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oc" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tc">Answer — Set C</div>
+        <div class="ans-h4">Seed Certification</div>
+        <p>Seed certification is the process of ensuring and verifying that seeds meet minimum standards of genetic purity, physical purity, germination, and health. It is done by State Seed Certification Agencies (SSCAs) under the Seeds Act (1966) and Seeds Rules (1968).</p>
+        <div class="ans-h4">Steps in Seed Certification</div>
+        <ol>
+          <li>Application by seed producer.</li>
+          <li>Field inspection at different growth stages (seedling, flowering, maturity).</li>
+          <li>Verification of isolation distances and roguing.</li>
+          <li>Post-harvest seed testing (germination, purity, moisture).</li>
+          <li>Tagging and labelling of certified seed bags.</li>
+        </ol>
+        <div class="ans-h4">Four Classes of Seed in India</div>
+        <ul>
+          <li><strong>1. Breeder Seed — Golden Yellow Tag:</strong> Produced by the plant breeder/originating institute under direct supervision; highest genetic purity; source for all other classes. Tag: Golden Yellow.</li>
+          <li><strong>2. Foundation Seed — White Tag:</strong> Produced from Breeder Seed under SSCA supervision; genetic purity 99.5% (cereals). Can be Foundation I (directly from Breeder) and Foundation II. Tag: White.</li>
+          <li><strong>3. Certified Seed — Azure Blue Tag:</strong> Produced from Foundation Seed; most widely used by farmers; genetic purity ≥ 99.0% for cereals. Tagged and certified by SSCA. Tag: Azure Blue.</li>
+          <li><strong>4. Truthfully Labelled (TL) Seed — Opal Green Tag:</strong> Not certified but the seller is responsible for accuracy of claims on label. For varieties not notified under Seeds Act. Tag: Opal Green.</li>
+        </ul>
+        <p><strong>Seed quality parameters tested:</strong> Germination%, physical purity%, genetic purity%, moisture content%, and seedborne disease infection%. Each seed class has specific standards. Proper seed is the single most important input for farming — quality seed alone increases yield 15–20%.</p>
+      </div>
+    </li>
+
+    <li class="long-item qc">
+      <div class="long-q-head">
+        <div class="long-q-text">What is plant breeding? Explain the importance of plant breeding for food security with three examples of achievements.</div>
+        <div class="long-meta">Unit III | Easy | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oc" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tc">Answer — Set C</div>
+        <div class="ans-h4">Plant Breeding — Definition</div>
+        <p>Plant breeding is defined as the <strong>science, art, and technology of improving the heredity of plants</strong> for the benefit of humankind. It involves the manipulation of genetic variation in plants — through selection, hybridization, and modern biotechnology — to produce new varieties with desirable characteristics.</p>
+        <div class="ans-h4">Importance of Plant Breeding for Food Security</div>
+        <p>With a global population of 8 billion (projected 10 billion by 2050) and declining farm land per capita, increasing crop yields and quality through plant breeding is essential. FAO estimates 70% more food must be produced by 2050.</p>
+        <ul>
+          <li>Increases <strong>yield per unit area</strong> — more food from same land.</li>
+          <li>Reduces yield losses from diseases, pests, and abiotic stresses.</li>
+          <li>Improves nutritional quality (biofortification — more iron, zinc, vitamins).</li>
+          <li>Adapts crops to new environments and climate scenarios.</li>
+          <li>Reduces production costs (resistant varieties need fewer pesticides/fungicides).</li>
+        </ul>
+        <div class="ans-h4">Three Key Achievements of Plant Breeding</div>
+        <ol>
+          <li><strong>Green Revolution (1960s–70s):</strong> Development of semi-dwarf, high-yielding, rust-resistant wheat (HD 2329, Kalyan Sona) and rice (IR-8) varieties. India's wheat production rose from 12 MT (1966) to over 100 MT (2020). Saved an estimated 1 billion lives from famine.</li>
+          <li><strong>Hybrid maize and vegetables:</strong> F₁ hybrid varieties of maize, tomato, cabbage show 30–50% yield advantage. India's maize yield increased from 1.5 t/ha to 3+ t/ha with hybrid adoption. Commercial hybrid seed industry employs millions.</li>
+          <li><strong>Biofortified varieties (HarvestPlus program):</strong> High zinc wheat (Zinc-Shakti, WB02), high iron pearl millet, orange-fleshed sweet potato (β-carotene) developed to address hidden hunger (micronutrient deficiency) affecting 2 billion people. These varieties improve nutrition without changing diet.</li>
+        </ol>
+      </div>
+    </li>
+
+    <li class="long-item qc">
+      <div class="long-q-head">
+        <div class="long-q-text">What is seed production? Describe the general steps involved in producing quality seed of a self-pollinated crop like wheat or chickpea.</div>
+        <div class="long-meta">Unit V | Easy | 10 marks</div>
+      </div>
+      <button class="long-ans-btn oc" onclick="toggleLong(this)"><span class="arrow">▼</span> Show Answer</button>
+      <div class="long-ans-body">
+        <div class="ans-tag tc">Answer — Set C</div>
+        <div class="ans-h4">Seed Production — Definition</div>
+        <p>Seed production is the <strong>multiplication of seeds of a variety while maintaining its genetic purity, physical quality, and health standards</strong>. It is the link between variety development (plant breeding) and the farmer using the seed in the field.</p>
+        <div class="ans-h4">Importance</div>
+        <p>Even the best variety cannot show its potential if seed quality is poor. Good quality seed ensures: correct variety (genetic purity), high germination, freedom from disease, and proper vigour.</p>
+        <div class="ans-h4">Steps in Seed Production (Self-Pollinated Crop — Wheat/Chickpea)</div>
+        <ol>
+          <li><strong>Selection of land:</strong> Free from volunteer plants of the same species; not grown with the same crop in previous season; well-drained, fertile, irrigated land; no contaminating weed species with similar seeds.</li>
+          <li><strong>Source of seed:</strong> Foundation seed (for certified seed production) or Breeder seed (for foundation seed). Obtain from notified/certified sources.</li>
+          <li><strong>Isolation:</strong> Maintain minimum 3 m isolation distance from other wheat/chickpea varieties (for certified seed). Larger distances for foundation seed.</li>
+          <li><strong>Field preparation and sowing:</strong> Deep tillage; apply recommended fertilizer; sow at recommended seed rate and time. Equipment must be cleaned of seed from previous crop.</li>
+          <li><strong>Crop management:</strong> Proper irrigation, fertilization, pest and disease management as per package of practices.</li>
+          <li><strong>Roguing:</strong>
+            <ul>
+              <li>Seedling stage: Remove off-types based on leaf color, growth habit.</li>
+              <li>Flowering stage: Remove off-types based on plant height, ear type, flower color (chickpea), flowering time.</li>
+              <li>Maturity stage: Remove off-types based on seed color, grain size, and maturity.</li>
+            </ul>
+          </li>
+          <li><strong>Field inspection:</strong> SSCA inspector visits field at seedling, flowering, and maturity for certification check.</li>
+          <li><strong>Harvest:</strong> At proper maturity (after physiological maturity); harvester cleaned; harvest time harvest separately to avoid mixing.</li>
+          <li><strong>Post-harvest processing:</strong> Threshing, cleaning, grading; dry to safe moisture level (wheat &lt;12%, chickpea &lt;10%). Seed testing for germination%, purity%, moisture.</li>
+          <li><strong>Certification and labelling:</strong> If standards are met, seed is tagged (Azure Blue for certified) and bagged. Seed treated with fungicide/insecticide before storage or distribution.</li>
+        </ol>
+        <p><strong>Minimum standards for certified wheat seed:</strong> Genetic purity ≥ 99.0%, physical purity ≥ 98.0%, germination ≥ 85%, moisture ≤ 12.0%.</p>
+      </div>
+    </li>
+
+  </ol>
+  <div class="paper-foot">— End of Set C (Easy/Practice Set) — All questions are different from Sets A and B.</div>
+</div><!-- end paper C -->
+
+</div><!-- end wrapper -->
+
+<script>
+// Tab switching
+function showSet(set) {
+  ['A','B','C'].forEach(s => {
+    document.getElementById('paper-'+s).classList.remove('active');
+    document.getElementById('tab-'+s).className = 'set-tab';
+  });
+  document.getElementById('paper-'+set).classList.add('active');
+  const tab = document.getElementById('tab-'+set);
+  if(set==='A') tab.className='set-tab active-a';
+  if(set==='B') tab.className='set-tab active-b';
+  if(set==='C') tab.className='set-tab active-c';
+}
+
+// Per-question MCQ toggle
+function toggleMcq(btn, set) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('show');
+  body.classList.toggle('show', !isOpen);
+  const openClass = 'open-'+set;
+  if(!isOpen) {
+    btn.classList.add(openClass);
+    btn.querySelector('.arrow').style.transform='rotate(180deg)';
+    btn.innerHTML = btn.innerHTML.replace('Show Answer','Hide Answer');
+  } else {
+    btn.classList.remove(openClass);
+    btn.querySelector('.arrow').style.transform='rotate(0deg)';
+    btn.innerHTML = btn.innerHTML.replace('Hide Answer','Show Answer');
+  }
+}
+
+// Per-question long answer toggle
+function toggleLong(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('show');
+  body.classList.toggle('show', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+  const arrow = btn.querySelector('.arrow');
+  if(!isOpen) {
+    arrow.style.transform='rotate(180deg)';
+    btn.innerHTML = btn.innerHTML.replace('Show Detailed Answer','Hide Answer').replace('Show Answer','Hide Answer');
+  } else {
+    arrow.style.transform='rotate(0deg)';
+    btn.innerHTML = btn.innerHTML.replace('Hide Answer','Show Detailed Answer');
+  }
+}
+</script>
+</body>
+</html>
